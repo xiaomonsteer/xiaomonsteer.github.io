@@ -3,6 +3,12 @@
   "use strict";
   var APPS = [
     {
+      name: "Xiaobai",
+      href: "/xiaobai/",
+      img: "img/xiaobai.webp",
+      action: "Play",
+    },
+    {
       name: "Countdown",
       href: "/countdown/",
       img: "img/countdown.webp",
