@@ -1,0 +1,1 @@
+{"name":"xiaomonsteer-home","private":true,"scripts":{"test":"node --test tests/home.test.js"},"version":"1.0.0"}
