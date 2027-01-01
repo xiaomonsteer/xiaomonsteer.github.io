@@ -7,9 +7,10 @@ const root = path.join(__dirname, "..");
 const apps = require(path.join(root, "js/apps.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
-test("two apps, right links", () => {
-  assert.equal(apps.length, 2);
+test("three apps, right links", () => {
+  assert.equal(apps.length, 3);
   const byName = Object.fromEntries(apps.map((a) => [a.name, a]));
+  assert.equal(byName.Xiaobai.href, "/xiaobai/");
   assert.equal(byName.Countdown.href, "/countdown/");
   assert.equal(byName.Tetris.href, "/tetris/");
 });
@@ -33,7 +34,7 @@ test("page text stays minimal, no scammy words", () => {
     .replace(/\s+/g, " ")
     .trim();
   const words = text.split(" ").filter(Boolean);
-  assert.ok(words.length <= 12, "words: " + words.join(" "));
+  assert.ok(words.length <= 14, "words: " + words.join(" "));
   const all = (html + JSON.stringify(apps)).toLowerCase();
   for (const bad of ["free", "won", "download", "limited", "prize", "click here", "winner"]) {
     assert.ok(!all.includes(bad), "banned word: " + bad);
