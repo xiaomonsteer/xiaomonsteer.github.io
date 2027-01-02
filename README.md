@@ -22,7 +22,8 @@ Built in, as windows on the desktop (no new pages):
 - Network Neighborhood (fake) — three neighbor computers with shared
   folders; .txt opens as a Notepad copy, pictures open in Paint
   (`js/net-core.js`).
-- Dial-Up Networking (fake) — synthesized modem handshake, tray icon,
+- Dial-Up Networking (fake) — real modem recording (public domain,
+  see CREDITS.md; lazy-loaded on Connect), tray icon,
   MSN/AOL sign-in asks to dial first (`js/dial-core.js`).
 - AOL (fake) — Welcome portal, Keyword routing, mail with fixed replies,
   channels, chat room, Buddy List (`js/aol-core.js`).
@@ -34,5 +35,7 @@ external-link badge (`external: true` in `js/apps.js`); built-ins do not.
 Add a site app: one entry in `js/apps.js` (with an `icon` key drawn in
 `js/app.js`), one preview in `img/` (4:3 WebP). Desktop icons, window
 cards, File menu and Start menu all follow `js/apps.js`.
+Build: `npm run build` bundles/minifies JS+CSS with content hashes
+and generates a service worker into `dist/` (CI deploys that).
 Preview shots: `tools/shots.mjs`. Check: `npm test`, `tools/check.mjs`, `tools/check-paint.mjs`,
 `tools/check-social.mjs`.
