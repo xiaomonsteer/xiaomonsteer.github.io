@@ -47,7 +47,11 @@ const clickIcon = (page, label) => page.evaluate((l) => {
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
+  const audioReqs = [];
+  page.on("request", (r) => { if (r.url().includes("modem.mp3")) audioReqs.push(r.url()); });
   await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+  check("modem audio lazy (not fetched on load)", audioReqs.length === 0,
+    String(audioReqs.length));
   await page.waitForTimeout(600);
 
   const labels = await page.$$eval("#icons .dicon", (els) =>
@@ -176,8 +180,18 @@ const clickIcon = (page, label) => page.evaluate((l) => {
     w.style.zIndex = 1001;
   });
   await page.screenshot({ path: outDir + "/win95-dial-connecting.png" });
+  const audioState = await page.evaluate(() => {
+    const a = document.getElementById("dial-audio");
+    return { src: a.getAttribute("src"), t: a.currentTime, dur: a.duration,
+      paused: a.paused };
+  });
+  check("modem recording playing", audioState.src === "audio/modem.mp3" &&
+    !audioState.paused && audioState.dur > 12 && audioState.dur < 16,
+    JSON.stringify(audioState));
+  check("modem audio fetched on connect", audioReqs.length >= 1,
+    String(audioReqs.length));
   const connected = await waitFor(page, () =>
-    window.__social.dialState() === "connected", 14000);
+    window.__social.dialState() === "connected", 24000);
   check("dial connected", connected);
   check("tray icon visible", await page.isVisible("#tray-conn"));
   check("msn auto signed in after dial", await waitFor(page, () =>
