@@ -491,3 +491,33 @@ test("language: no Chinese in HTML UI or app.js UI strings", () => {
   assert.ok(!/[一-鿿]/.test(dialSrc.replace(/\/\*[\s\S]*?\*\//g, " ")),
     "dial core has no Chinese");
 });
+
+/* ---------- build, service worker, modem recording ---------- */
+test("build: bundle script + sw template + hashed assets", () => {
+  const build = fs.readFileSync(path.join(root, "tools/build.mjs"), "utf8");
+  assert.ok(build.includes("esbuild@0.28.2"), "pinned esbuild");
+  assert.ok(build.includes("bundle."), "hashed bundle name");
+  assert.ok(build.includes('name="build"'), "build meta stamped");
+  const sw = fs.readFileSync(path.join(root, "tools/sw.js"), "utf8");
+  assert.ok(sw.includes("__PRECACHE__") && sw.includes("__VERSION__"));
+  assert.ok(sw.includes("skipWaiting") && sw.includes("clients.claim"));
+  assert.ok(sw.includes('req.mode === "navigate"'), "html network-first");
+  assert.ok(appJs.includes('meta[name="build"]'), "sw registered on built site");
+  assert.ok(appJs.includes('navigator.serviceWorker.register("sw.js")'));
+});
+
+test("modem recording: real file, lazy, credited", () => {
+  const p = path.join(root, "audio/modem.mp3");
+  assert.ok(fs.existsSync(p), "audio/modem.mp3 exists");
+  const size = fs.statSync(p).size;
+  assert.ok(size > 40000 && size < 200000, "modem.mp3 size " + size);
+  const head = fs.readFileSync(p).subarray(0, 3).toString("latin1");
+  assert.ok(head === "ID3" || head.charCodeAt(0) === 0xff, "mp3 header");
+  // lazy: element in page with preload=none and no src; src set on Connect
+  assert.ok(html.includes('<audio id="dial-audio" preload="none"></audio>'));
+  assert.ok(appJs.includes('a.src = "audio/modem.mp3"'));
+  const credits = fs.readFileSync(path.join(root, "CREDITS.md"), "utf8");
+  assert.ok(credits.includes("William Termini"));
+  assert.ok(credits.includes("public domain"));
+  assert.ok(credits.includes("commons.wikimedia.org"));
+});
