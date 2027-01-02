@@ -14,8 +14,11 @@ Built in, as windows on the desktop (no new pages):
   auto-save to localStorage (`js/notepad-core.js`).
 - Minesweeper — Beginner/Intermediate/Expert/Custom, safe first
   click, flags/marks, chord, best times (`js/mines.js`).
+- Paint — touch-first doodling (pen pressure, pinch zoom, two-finger
+  tap undo), 11 tools, 28 colors, My Pictures gallery, set-as-wallpaper
+  (`js/paint-core.js`).
 
 Add a site app: one entry in `js/apps.js` (with an `icon` key drawn in
 `js/app.js`), one preview in `img/` (4:3 WebP). Desktop icons, window
 cards, File menu and Start menu all follow `js/apps.js`.
-Preview shots: `tools/shots.mjs`. Check: `npm test`, `tools/check.mjs`.
+Preview shots: `tools/shots.mjs`. Check: `npm test`, `tools/check.mjs`, `tools/check-paint.mjs`.
