@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xiaomonsteer</title>
-<meta name="description" content="xiaomonsteer — Xiaobai, Countdown, Tetris, Calculator, Notepad, Minesweeper, Paint.">
+<meta name="description" content="xiaomonsteer — Xiaobai, Countdown, Tetris, Calculator, Notepad, Minesweeper, Paint, Messenger, Network, Dial-Up, AOL.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -460,6 +460,320 @@
     <input type="file" id="paint-file" accept="image/*" hidden>
   </section>
 
+  <!-- MSN Messenger (fake, just for fun) -->
+  <section class="window window-msn" id="win-msn" data-title="MSN Messenger" data-icon="msn" aria-label="MSN Messenger" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="msn" aria-hidden="true"></span>
+      <span class="title-text">MSN Messenger</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ile</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-msn="signout">Sign Out</button>
+          <button type="button" role="menuitem" data-msn="exit">Exit</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>T</u>ools</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-msn="sound"><span class="check" data-mcheck="sound"></span>Sound</button>
+          <button type="button" role="menuitem" data-msn="group">Group Chat</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-msn="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="msn-login" id="msn-login">
+      <div class="msn-logo" id="msn-logo" aria-hidden="true"></div>
+      <p class="msn-tag">Sign in to chat with your friends.</p>
+      <label class="fld">E-mail address
+        <input type="text" id="msn-email" value="monster@xiaomonsteer" readonly autocomplete="off">
+      </label>
+      <label class="fld">Password
+        <input type="password" value="monster95" readonly autocomplete="off" aria-label="Password (fake)">
+      </label>
+      <label class="fld">Status
+        <select id="msn-status-sel">
+          <option value="online">Online</option>
+          <option value="away">Away</option>
+          <option value="busy">Busy</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" checked> Remember me</label>
+      <button type="button" class="btn95 msn-signin" id="msn-signin">Sign In</button>
+      <div class="connecting" id="msn-connecting" hidden>
+        <span class="spin-people" aria-hidden="true"></span>
+        <span>Connecting...</span>
+      </div>
+      <p class="fineprint">Just for fun. Not a real service.</p>
+    </div>
+    <div class="msn-list" id="msn-list" hidden>
+      <div class="msn-me">
+        <span class="avatar" id="msn-me-avatar" aria-hidden="true"></span>
+        <span class="msn-me-info">
+          <b>XiaoMonster</b>
+          <span class="msn-me-sig">xiaomonsteer</span>
+        </span>
+        <select id="msn-my-status" aria-label="My status">
+          <option value="online">Online</option>
+          <option value="away">Away</option>
+          <option value="busy">Busy</option>
+        </select>
+      </div>
+      <div class="msn-search">
+        <input type="search" id="msn-search" placeholder="Search contacts" aria-label="Search contacts" autocomplete="off">
+      </div>
+      <div class="msn-contacts" id="msn-contacts" role="list" aria-label="Contacts"></div>
+      <div class="msn-ad" aria-hidden="true">xiaomonsteer needs you! Join the beef-monster club today.</div>
+      <div class="statusbar">
+        <span class="status-cell grow" id="msn-list-status">Online</span>
+        <button type="button" class="btn95 btn-sm" id="msn-signout-btn">Sign Out</button>
+      </div>
+    </div>
+    <div class="note-confirm" id="msn-noconn" hidden>
+      <div class="confirm-box" role="alertdialog" aria-label="No connection">
+        <p>No connection.<br>Dial now?</p>
+        <div class="confirm-btns">
+          <button type="button" class="btn95 btn-sm" id="msn-dial-go">Dial</button>
+          <button type="button" class="btn95 btn-sm" id="msn-offline-go">Work Offline</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Neighborhood (fake) -->
+  <section class="window window-net" id="win-net" data-title="Network Neighborhood" data-icon="network" aria-label="Network Neighborhood" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="network" aria-hidden="true"></span>
+      <span class="title-text" id="net-title">Network Neighborhood</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ile</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-net="open">Open</button>
+          <button type="button" role="menuitem" data-net="props">Properties</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-net="close">Close</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>V</u>iew</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-net="large"><span class="check" data-ncheck="large"></span>Large Icons</button>
+          <button type="button" role="menuitem" data-net="small"><span class="check" data-ncheck="small"></span>Small Icons</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-net="refresh">Refresh<span class="shortcut">F5</span></button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-net="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="net-toolbar">
+      <button type="button" class="btn95 btn-sm" id="net-back">Back</button>
+      <button type="button" class="btn95 btn-sm" id="net-up">Up</button>
+      <button type="button" class="btn95 btn-sm" id="net-refresh">Refresh</button>
+      <button type="button" class="btn95 btn-sm" id="net-props">Properties</button>
+    </div>
+    <div class="addrbar">
+      <span class="addr-label">Address</span>
+      <span class="addr-box"><span class="addr-ico" data-icon="network"></span><span id="net-addr">Entire Network</span></span>
+    </div>
+    <div class="win-body net-body">
+      <div class="net-grid" id="net-grid" role="list" aria-label="Network"></div>
+      <div class="net-connecting" id="net-connecting" hidden>
+        <p id="net-connecting-text">Connecting...</p>
+        <div class="progress"><span id="net-progress-bar"></span></div>
+      </div>
+    </div>
+    <div class="note-bar" id="net-confirmbar" hidden>
+      <span>Notepad has unsaved text. Open a copy anyway?</span>
+      <button type="button" class="btn95 btn-sm" id="net-confirm-go">Open Copy</button>
+      <button type="button" class="btn95 btn-sm" id="net-confirm-cancel">Cancel</button>
+    </div>
+    <div class="statusbar">
+      <span class="status-cell" id="net-count">3 object(s)</span>
+      <span class="status-cell grow" id="net-status">Workgroup: XIAOMONSTEER</span>
+    </div>
+    <div class="ctx-menu" id="net-ctx" hidden>
+      <button type="button" id="net-ctx-open">Open</button>
+      <button type="button" id="net-ctx-props">Properties</button>
+    </div>
+  </section>
+
+  <!-- Dial-Up Networking (fake) -->
+  <section class="window window-dial" id="win-dial" data-title="Dial-Up Networking" data-icon="dialup" aria-label="Dial-Up Networking" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="dialup" aria-hidden="true"></span>
+      <span class="title-text" id="dial-title">Connect To</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-dial="mom">Mom picks up the phone</button>
+          <button type="button" role="menuitem" data-dial="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="dial-pane" id="dial-form">
+      <div class="dial-head">
+        <span class="dial-big-ico" data-icon="dialup" aria-hidden="true"></span>
+        <p>Enter a user name and password, then click Connect.</p>
+      </div>
+      <label class="fld">User name
+        <input type="text" value="monster@xiaomonsteer" readonly autocomplete="off">
+      </label>
+      <label class="fld">Password
+        <input type="password" value="monster95" readonly autocomplete="off" aria-label="Password (fake)">
+      </label>
+      <label class="fld">Phone number
+        <input type="tel" id="dial-number" value="555-1995" autocomplete="off">
+      </label>
+      <div class="dial-btns">
+        <button type="button" class="btn95" id="dial-props">Dial properties</button>
+        <span class="opt-spacer"></span>
+        <button type="button" class="btn95" id="dial-connect">Connect</button>
+        <button type="button" class="btn95" id="dial-cancel">Cancel</button>
+      </div>
+      <p class="fineprint">Just for fun. No real dialing.</p>
+    </div>
+    <div class="dial-pane" id="dial-progress" hidden>
+      <div class="dial-head">
+        <span class="dial-big-ico modem-anim" data-icon="dialup" aria-hidden="true"></span>
+        <p id="dial-status-text">Dialing...</p>
+      </div>
+      <div class="progress"><span id="dial-progress-bar"></span></div>
+      <div class="dial-btns">
+        <button type="button" class="btn95 btn-sm" id="dial-mute">Mute</button>
+        <button type="button" class="btn95 btn-sm" id="dial-skip">Skip</button>
+        <span class="opt-spacer"></span>
+        <button type="button" class="btn95" id="dial-stop">Cancel</button>
+      </div>
+    </div>
+    <div class="dial-pane" id="dial-connected" hidden>
+      <div class="dial-head">
+        <span class="dial-big-ico" data-icon="dialup" aria-hidden="true"></span>
+        <p><b id="dial-speed">Connected at 33,600 bps</b><br><span id="dial-speed-note"></span></p>
+      </div>
+      <table class="dial-stats">
+        <tr><td>Duration</td><td id="dial-duration">0:00:00</td></tr>
+        <tr><td>Bytes received</td><td id="dial-bytes-in">0</td></tr>
+        <tr><td>Bytes sent</td><td id="dial-bytes-out">0</td></tr>
+      </table>
+      <div class="dial-btns">
+        <button type="button" class="btn95" id="dial-hide">Hide</button>
+        <span class="opt-spacer"></span>
+        <button type="button" class="btn95" id="dial-disconnect">Disconnect</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AOL (fake, just for fun) -->
+  <section class="window window-aol" id="win-aol" data-title="AOL" data-icon="aol" aria-label="AOL" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="aol" aria-hidden="true"></span>
+      <span class="title-text" id="aol-title">AOL</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ile</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-aol="signoff">Sign Off</button>
+          <button type="button" role="menuitem" data-aol="exit">Exit</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-aol="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="aol-signon" id="aol-signon">
+      <div class="aol-logo" id="aol-logo" aria-hidden="true"></div>
+      <p class="aol-tag">Welcome to AOL</p>
+      <label class="fld">Screen Name
+        <input type="text" value="XiaoMonster95" readonly autocomplete="off">
+      </label>
+      <label class="fld">Password
+        <input type="password" value="monster95" readonly autocomplete="off" aria-label="Password (fake)">
+      </label>
+      <button type="button" class="btn95 aol-signon-btn" id="aol-signon-btn">Sign On</button>
+      <p class="fineprint">Just for fun. Not a real service.</p>
+    </div>
+    <div class="aol-steps" id="aol-steps" hidden>
+      <div class="aol-logo small" aria-hidden="true"></div>
+      <p id="aol-step-text">Step 1: Initializing modem...</p>
+      <div class="progress"><span id="aol-step-bar"></span></div>
+    </div>
+    <div class="aol-main" id="aol-main" hidden>
+      <div class="aol-toolbar" role="toolbar" aria-label="AOL">
+        <button type="button" class="aol-tool" data-aolview="home">Home</button>
+        <button type="button" class="aol-tool" data-aolview="mail">Mail <span class="badge" id="aol-mail-badge" hidden>0</span></button>
+        <button type="button" class="aol-tool" data-aolview="chat">Chat</button>
+        <button type="button" class="aol-tool" id="aol-buddy-btn">Buddy List</button>
+        <span class="opt-spacer"></span>
+        <button type="button" class="aol-tool" id="aol-sound-btn" aria-pressed="true">Sound</button>
+        <button type="button" class="aol-tool" id="aol-signoff-btn">Sign Off</button>
+      </div>
+      <div class="aol-keyword">
+        <label for="aol-kw">Keyword:</label>
+        <input type="text" id="aol-kw" autocomplete="off" placeholder="paint, mail, help...">
+        <button type="button" class="btn95 btn-sm" id="aol-kw-go">Go</button>
+      </div>
+      <div class="aol-body">
+        <div class="aol-view" id="aol-view"></div>
+        <aside class="aol-buddy" id="aol-buddy" aria-label="Buddy List">
+          <div class="buddy-head">Buddy List</div>
+          <div id="aol-buddy-list"></div>
+        </aside>
+      </div>
+      <div class="statusbar">
+        <span class="status-cell grow" id="aol-status">Welcome!</span>
+        <span class="status-cell" id="aol-clock-note">XiaoMonster95</span>
+      </div>
+    </div>
+    <div class="note-confirm" id="aol-noconn" hidden>
+      <div class="confirm-box" role="alertdialog" aria-label="No connection">
+        <p>No connection.<br>Dial now?</p>
+        <div class="confirm-btns">
+          <button type="button" class="btn95 btn-sm" id="aol-dial-go">Dial</button>
+          <button type="button" class="btn95 btn-sm" id="aol-offline-go">Work Offline</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Small window: About / Recycle Bin -->
   <section class="window window-small" id="win-small" data-title="About" data-icon="computer" aria-label="About" hidden>
     <div class="titlebar" data-drag>
@@ -494,7 +808,7 @@
   </button>
   <span class="task-sep" aria-hidden="true"></span>
   <div class="task-btns" id="task-btns"></div>
-  <span class="tray"><span class="tray-ico" data-icon="speaker" aria-hidden="true"></span><time id="clock"></time></span>
+  <span class="tray"><button type="button" class="tray-conn" id="tray-conn" hidden aria-label="Connected" title="Connected"><span data-icon="conn"></span></button><span class="tray-ico" data-icon="speaker" aria-hidden="true"></span><time id="clock"></time></span>
 </footer>
 
 <script src="js/apps.js"></script>
@@ -502,6 +816,10 @@
 <script src="js/notepad-core.js"></script>
 <script src="js/mines.js"></script>
 <script src="js/paint-core.js"></script>
+<script src="js/msn-core.js"></script>
+<script src="js/net-core.js"></script>
+<script src="js/dial-core.js"></script>
+<script src="js/aol-core.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
