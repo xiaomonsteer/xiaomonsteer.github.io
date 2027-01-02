@@ -8,6 +8,7 @@ const apps = require(path.join(root, "js/apps.js"));
 const Calc = require(path.join(root, "js/calc.js"));
 const NC = require(path.join(root, "js/notepad-core.js"));
 const Mines = require(path.join(root, "js/mines.js"));
+const Paint = require(path.join(root, "js/paint-core.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "css/style.css"), "utf8");
 const appJs = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
@@ -38,22 +39,22 @@ test("preview images exist and are light", () => {
 
 test("win95 shell + built-in apps present", () => {
   for (const id of ["desktop", "icons", "win-main", "win-calc", "win-note", "win-mine",
-    "grid", "startmenu", "start-btn", "task-btns", "clock",
+    "grid", "startmenu", "start-btn", "task-btns", "clock", "win-paint", "paint-canvas",
     "calc-expr", "calc-result", "note-text", "mine-board", "mine-face"]) {
     assert.ok(html.includes('id="' + id + '"'), "#" + id);
   }
   assert.ok(css.includes("#008080"), "teal desktop");
   assert.ok(css.includes("#c0c0c0"), "gray face");
   assert.ok(css.includes("#000080"), "navy titlebar");
-  for (const label of ["My Computer", "Recycle Bin", "Calculator", "Notepad", "Minesweeper"]) {
+  for (const label of ["My Computer", "Recycle Bin", "Calculator", "Notepad", "Minesweeper", "Paint"]) {
     assert.ok(appJs.includes(label) || html.includes(label), label);
   }
-  for (const icon of ["calculator", "notepad", "mine"]) {
+  for (const icon of ["calculator", "notepad", "mine", "paint"]) {
     assert.ok(appJs.includes(icon + ":"), "icon " + icon);
   }
   // built-ins open as windows, never as new pages
   assert.ok(!html.includes('href="/calculator') && !html.includes('href="/notepad') &&
-    !html.includes('href="/minesweeper'));
+    !html.includes('href="/minesweeper') && !html.includes('href="/paint'));
 });
 
 test("visible text: simple English, no scammy words", () => {
@@ -74,7 +75,7 @@ test("visible text: simple English, no scammy words", () => {
 test("favicon and assets referenced, relative paths", () => {
   assert.ok(fs.existsSync(path.join(root, "favicon.svg")));
   for (const ref of ["favicon.svg", "css/style.css", "js/apps.js", "js/calc.js",
-    "js/notepad-core.js", "js/mines.js", "js/app.js"]) {
+    "js/notepad-core.js", "js/mines.js", "js/paint-core.js", "js/app.js"]) {
     assert.ok(html.includes(ref), ref);
     assert.ok(fs.existsSync(path.join(root, ref)), ref + " exists");
   }
@@ -206,4 +207,92 @@ test("mines: numbers around a mine", () => {
   Mines.setMines(g, [40]);
   for (const j of Mines.neighbors(9, 9, 40)) assert.equal(g.cells[j].n, 1);
   assert.equal(g.cells[0].n, 0);
+});
+
+/* ---------- paint core ---------- */
+test("paint: color conversion", () => {
+  assert.deepEqual(Paint.hexToRgb("#ed1c24"), { r: 237, g: 28, b: 36 });
+  assert.deepEqual(Paint.hexToRgb("00a2e8"), { r: 0, g: 162, b: 232 });
+  assert.equal(Paint.hexToRgb("nope"), null);
+  assert.equal(Paint.rgbToHex(237, 28, 36), "#ed1c24");
+  assert.equal(Paint.rgbToHex(300, -5, 128), "#ff0080");
+  assert.equal(Paint.normalizeHex("#ABCDEF"), "#abcdef");
+  assert.equal(Paint.normalizeHex("junk", "#123456"), "#123456");
+});
+
+test("paint: flood fill respects walls and tolerance", () => {
+  // 4x3 white, black wall column x=1
+  const w = 4, h = 3;
+  const data = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < w * h; i++) { data.set([255, 255, 255, 255], i * 4); }
+  for (let y = 0; y < h; y++) data.set([0, 0, 0, 255], (y * w + 1) * 4);
+  const filled = Paint.floodFill(data, w, h, 0, 0, { r: 255, g: 0, b: 0 }, 32);
+  assert.equal(filled, 3); // only left column
+  assert.equal(data[0], 255); assert.equal(data[1], 0);
+  const right = Paint.floodFill(data, w, h, 3, 2, { r: 0, g: 0, b: 255 }, 32);
+  assert.equal(right, 6); // two right columns
+  // same color again = no-op, out of bounds = 0
+  assert.equal(Paint.floodFill(data, w, h, 3, 2, { r: 0, g: 0, b: 255 }, 32), 0);
+  assert.equal(Paint.floodFill(data, w, h, -1, 0, { r: 0, g: 0, b: 0 }, 32), 0);
+  // tolerance bridges near colors
+  const d2 = new Uint8ClampedArray([250, 250, 250, 255, 240, 240, 240, 255]);
+  assert.equal(Paint.floodFill(d2, 2, 1, 0, 0, { r: 0, g: 0, b: 0 }, 32), 2);
+  const d3 = new Uint8ClampedArray([250, 250, 250, 255, 200, 200, 200, 255]);
+  assert.equal(Paint.floodFill(d3, 2, 1, 0, 0, { r: 0, g: 0, b: 0 }, 32), 1);
+});
+
+test("paint: canvas size clamp + fit + zoom", () => {
+  assert.deepEqual(Paint.clampCanvasSize(800, 600), { w: 800, h: 600 });
+  assert.deepEqual(Paint.clampCanvasSize(99999, 10), { w: 2048, h: 16 });
+  const big = Paint.clampCanvasSize(2048, 2048);
+  assert.ok(big.w * big.h <= Paint.MAX_PIXELS, JSON.stringify(big));
+  assert.deepEqual(Paint.clampCanvasSize("x", null), { w: 800, h: 600 });
+  assert.deepEqual(Paint.fitSize(800, 600, 400, 400, 1), { w: 400, h: 300, scale: 0.5 });
+  assert.equal(Paint.fitSize(100, 100, 800, 800, 1).scale, 1);
+  assert.equal(Paint.clampZoom(100), 8);
+  assert.equal(Paint.clampZoom(0.01), 0.25);
+});
+
+test("paint: wallpaper modes", () => {
+  assert.deepEqual(Paint.wallpaperStyle("tile"),
+    { size: "auto", repeat: "repeat", position: "0 0" });
+  assert.equal(Paint.wallpaperStyle("center").repeat, "no-repeat");
+  assert.equal(Paint.wallpaperStyle("stretch").size, "100% 100%");
+  assert.equal(Paint.wallpaperStyle("bogus").size, "100% 100%");
+});
+
+test("paint: gallery caps count and bytes, no mutation", () => {
+  const item = (id, kb) => ({ id, name: id, img: "data:image/webp;base64," + "A".repeat(kb * 1365) });
+  let list = [];
+  for (let i = 0; i < 10; i++) {
+    const r = Paint.galleryAdd(list, item("p" + i, 1));
+    assert.equal(r.error, null);
+    list = r.list;
+  }
+  assert.equal(list.length, 10);
+  const full = Paint.galleryAdd(list, item("p10", 1));
+  assert.match(full.error, /full/);
+  assert.equal(full.list.length, 10);
+  // replacing same id does not count as new
+  const rep = Paint.galleryAdd(list, item("p0", 1));
+  assert.equal(rep.error, null);
+  assert.equal(rep.list.length, 10);
+  // byte cap
+  const huge = Paint.galleryAdd([], item("big", 4000));
+  assert.match(huge.error, /storage full/);
+  assert.equal(huge.list.length, 0);
+  assert.ok(Paint.dataUrlBytes("data:image/png;base64," + "A".repeat(400)) === 300);
+});
+
+test("paint: recent colors + stroke smoothing + widths", () => {
+  assert.deepEqual(Paint.pushRecent(["#ff0000", "#00ff00"], "#00FF00", 8),
+    ["#00ff00", "#ff0000"]);
+  assert.equal(Paint.pushRecent([], "#123456", 8).length, 1);
+  const pts = [{ x: 0, y: 0 }, { x: 0.2, y: 0 }, { x: 5, y: 0 }, { x: 5.2, y: 0 }, { x: 9, y: 0 }];
+  assert.deepEqual(Paint.filterPoints(pts, 1).map((p) => p.x), [0, 5, 9]);
+  // pen pressure widens, touch speed thins, mouse fixed
+  assert.ok(Paint.strokeWidth(10, "pen", 1, 0) > Paint.strokeWidth(10, "pen", 0.1, 0));
+  assert.ok(Paint.strokeWidth(10, "touch", 0.5, 4000) < Paint.strokeWidth(10, "touch", 0.5, 0));
+  assert.equal(Paint.strokeWidth(10, "mouse", 0.5, 9999), 10);
+  assert.ok(Paint.strokeWidth(1, "pen", 0, 0) >= 0.6);
 });
