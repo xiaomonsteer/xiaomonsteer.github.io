@@ -418,3 +418,275 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   #paint-custom-btn{min-height:44px}
   .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 }
+
+/* ---------- external-link badge + icon column wrap ---------- */
+.icons{flex-wrap:wrap;align-content:flex-start;height:calc(100% - 16px);width:auto;max-width:190px}
+.dicon{position:relative;width:84px}
+.dicon .ext-badge{position:absolute;right:14px;top:25px;width:18px;height:18px;display:grid;place-items:center;
+  background:#fff;border:1px solid #000;box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.dicon .ext-badge svg{width:14px;height:14px;filter:none}
+.card{position:relative}
+.card .ext-badge{position:absolute;right:8px;top:8px;width:20px;height:20px;display:grid;place-items:center;
+  background:#fff;border:1px solid #000;box-shadow:1px 1px 0 rgba(0,0,0,.35);z-index:2}
+.card .ext-badge svg{width:14px;height:14px}
+.menu-ext{margin-left:auto;display:inline-flex;padding-left:18px}
+.menu-ext svg{width:14px;height:14px}
+.start-items .menu-ext svg{width:16px;height:16px}
+@media (max-width:720px){
+  .icons{height:auto;max-width:none;max-height:150px}
+  .dicon{width:54px;min-height:56px}
+  .dicon svg{width:26px;height:26px}
+  .dicon .lbl{font-size:10px;line-height:1.1}
+  .dicon .ext-badge{right:2px;top:16px;width:14px;height:14px}
+  .dicon .ext-badge svg{width:10px;height:10px}
+}
+
+/* ---------- shared form bits ---------- */
+.fld{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.fld input,.fld select{font:inherit;padding:5px 7px;border:0;background:#fff;color:#000;
+  box-shadow:inset -1px -1px var(--hi), inset 1px 1px var(--lo), inset -2px -2px var(--face-lt), inset 2px 2px var(--dk)}
+.fld input:focus,.fld select:focus{outline:1px dotted #000;outline-offset:-4px}
+.fineprint{color:#606060;font-size:12px;text-align:center;margin:4px 0 0}
+.progress{height:18px;background:#fff;padding:2px;
+  box-shadow:inset -1px -1px var(--hi), inset 1px 1px var(--lo), inset -2px -2px var(--face-lt), inset 2px 2px var(--dk)}
+.progress span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#000080 0 10px,#fff 10px 12px);
+  transition:width .35s linear}
+.chk{display:flex;align-items:center;gap:6px}
+.avatar{display:inline-grid;place-items:center;flex:none;background:#fff;overflow:hidden;
+  box-shadow:inset -1px -1px var(--hi), inset 1px 1px var(--lo), inset -2px -2px var(--face-lt), inset 2px 2px var(--dk)}
+.avatar svg{width:100%;height:100%;display:block}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.55)}
+.dot.online{background:#2fbf3f}.dot.away{background:#f2c531}.dot.busy{background:#e03131}.dot.offline{background:#9a9a9a}
+@keyframes shake-win{0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,2px)}30%{transform:translate(6px,-2px)}
+  45%{transform:translate(-5px,-3px)}60%{transform:translate(5px,3px)}75%{transform:translate(-3px,1px)}90%{transform:translate(2px,-1px)}}
+.window.shaking{animation:shake-win .55s linear}
+.hourglass,.hourglass *{cursor:wait!important}
+
+/* ---------- MSN Messenger ---------- */
+.window-msn{width:330px;height:min(600px,calc(100dvh - var(--task-h) - 40px));left:170px;top:44px}
+.msn-login{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:18px 26px 16px;
+  background:linear-gradient(180deg,#eaf3fd,#cfe4f8 55%,#b9d6f2)}
+.msn-login[hidden],.msn-list[hidden]{display:none}
+.msn-logo{display:grid;place-items:center;padding-top:8px}
+.msn-logo svg{width:104px;height:104px;filter:drop-shadow(2px 3px 0 rgba(0,40,90,.25))}
+.msn-tag{text-align:center;margin:0;color:#123a6b;font-size:14px}
+.msn-signin{align-self:center;min-width:150px;padding:8px 20px;font-size:15px;margin-top:2px}
+.msn-signin:active{padding:9px 19px 7px 21px}
+.connecting{display:flex;align-items:center;justify-content:center;gap:10px;color:#123a6b;font-weight:bold}
+.connecting[hidden]{display:none}
+.spin-people{width:26px;height:26px;border-radius:50%;border:4px solid #7fb2e5;border-top-color:#0b4f9e;
+  animation:spin95 .8s linear infinite}
+@keyframes spin95{to{transform:rotate(360deg)}}
+.msn-list{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.msn-me{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:linear-gradient(180deg,#dcecfb,#bcd8f5);border-bottom:1px solid #8fb6dd}
+.msn-me .avatar{width:46px;height:46px}
+.msn-me-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.msn-me-info b{font-size:15px;color:#0b3d75}
+.msn-me-sig{color:#40658f;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msn-my-status{font:inherit;padding:3px 4px;background:#fff;border:1px solid #8fb6dd}
+.msn-search{flex:none;padding:7px 10px;background:#eef5fd;border-bottom:1px solid #c4daf2}
+.msn-search input{width:100%;font:inherit;padding:5px 8px;border:1px solid #8fb6dd;background:#fff}
+.msn-contacts{flex:1;min-height:0;overflow:auto;padding:6px 4px}
+.msn-group{font-weight:bold;color:#0b4f9e;padding:7px 10px 3px;font-size:13px}
+.contact{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 10px;border:1px dotted transparent}
+.contact:hover,.contact:focus-visible{background:#e3effc;border-color:#8fb6dd;outline:none}
+.contact .avatar{width:42px;height:42px}
+.contact-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.contact-name{font-size:15px;color:#10243e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact-sig{color:#5a718c;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact .unread{flex:none;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e03131;color:#fff;
+  font-weight:bold;font-size:12px;display:grid;place-items:center}
+.msn-ad{flex:none;margin:6px;padding:9px 10px;text-align:center;color:#0b3d75;font-weight:bold;font-size:13px;
+  background:linear-gradient(90deg,#fff3bf,#ffe08a,#fff3bf);border:1px solid #d9a514}
+.msn-list .statusbar{background:var(--face)}
+
+/* chat windows */
+.window-chat{width:min(520px,calc(100vw - 150px));height:min(560px,calc(100dvh - var(--task-h) - 60px))}
+.chat-head{flex:none;display:flex;align-items:center;gap:9px;padding:7px 10px;
+  background:linear-gradient(180deg,#dcecfb,#bcd8f5);border-bottom:1px solid #8fb6dd}
+.chat-head .avatar{width:40px;height:40px}
+.chat-head-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-head-info b{font-size:15px;color:#0b3d75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head-sig{color:#40658f;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-toolbar{flex:none;display:flex;gap:5px;flex-wrap:wrap;padding:6px 8px 2px}
+.chat-tool{min-height:36px;min-width:44px;padding:3px 10px;font-weight:normal}
+.chat-tool .face-ico{display:inline-grid;place-items:center}
+.chat-body{flex:1;min-height:0;display:flex;gap:6px;padding:6px 8px}
+.chat-msgs{flex:1;min-width:0;overflow:auto;background:#fff;padding:10px 12px;position:relative;
+  box-shadow:inset -1px -1px var(--hi), inset 1px 1px var(--lo), inset -2px -2px var(--face-lt), inset 2px 2px var(--dk)}
+.chat-side{flex:none;width:104px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.chat-side .avatar{width:96px;height:96px}
+.chat-side .side-name{font-size:13px;text-align:center;color:#0b3d75;overflow-wrap:anywhere}
+.msg{margin:0 0 10px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.msg .who{font-weight:bold}
+.msg.me .who{color:#0b4f9e}
+.msg .when{color:#8a97a5;font-size:11.5px;margin-left:6px}
+.msg .text{display:block;white-space:pre-wrap}
+.msg.sys{text-align:center;color:#707880;font-size:12.5px;margin:8px 0}
+.face-ico{display:inline-grid;place-items:center;vertical-align:-4px;margin:0 1px}
+.face-ico svg{width:19px;height:19px;display:block}
+.typing-line{flex:none;padding:2px 12px 0;color:#5a718c;font-size:12.5px;min-height:19px;font-style:italic}
+.chat-input-row{flex:none;display:flex;gap:6px;padding:6px 8px 8px;align-items:stretch}
+.chat-input{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border:0;background:#fff;resize:none;height:52px;
+  box-shadow:inset -1px -1px var(--hi), inset 1px 1px var(--lo), inset -2px -2px var(--face-lt), inset 2px 2px var(--dk)}
+.chat-input:focus{outline:none}
+.chat-send{min-width:76px;font-size:15px}
+.emot-pop{position:absolute;z-index:25;display:grid;grid-template-columns:repeat(6,40px);gap:3px;padding:6px;
+  background:var(--face);box-shadow:inset -1px -1px var(--dk), inset 1px 1px var(--face-lt), inset -2px -2px var(--lo), inset 2px 2px var(--hi)}
+.emot-pop[hidden]{display:none}
+.emot-pop button{height:40px;display:grid;place-items:center}
+.emot-pop button:hover{background:#e3effc}
+.emot-pop .face-ico svg{width:26px;height:26px}
+.color-pop{position:absolute;z-index:25;display:flex;gap:4px;padding:6px;background:var(--face);
+  box-shadow:inset -1px -1px var(--dk), inset 1px 1px var(--face-lt), inset -2px -2px var(--lo), inset 2px 2px var(--hi)}
+.color-pop[hidden]{display:none}
+.color-pop button{width:30px;height:30px;border:1px solid #000}
+.wink-overlay{position:absolute;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none}
+.wink-overlay .face-ico svg{width:120px;height:120px;animation:wink-pop 1.5s ease forwards}
+@keyframes wink-pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}25%{transform:scale(1.15) rotate(6deg);opacity:1}
+  55%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(1.05) translateY(-16px);opacity:0}}
+
+/* ---------- Network Neighborhood ---------- */
+.window-net{width:min(760px,calc(100vw - 150px));height:min(560px,calc(100dvh - var(--task-h) - 60px));left:190px;top:56px}
+.net-toolbar{flex:none;display:flex;gap:5px;padding:5px 6px 0;flex-wrap:wrap}
+.net-body{position:relative}
+.net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;padding:16px;align-content:start}
+.net-grid.small{grid-template-columns:1fr;gap:2px;padding:10px}
+.net-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 9px;text-align:center;
+  border:1px dotted transparent;min-height:118px}
+.net-item svg{width:56px;height:56px;display:block}
+.net-item .net-name{font-size:14px;overflow-wrap:anywhere}
+.net-item .net-sub{color:#5a718c;font-size:12px;overflow-wrap:anywhere}
+.net-item .net-meta{color:#8a97a5;font-size:11.5px}
+.net-item:hover{border-color:#808080;background:#f4f4f4}
+.net-item.sel{background:#e3effc;border-color:#000080}
+.net-item.sel .net-name{background:var(--sel);color:#fff;padding:0 4px}
+.net-grid.small .net-item{flex-direction:row;min-height:0;text-align:left;padding:6px 8px;gap:10px}
+.net-grid.small .net-item svg{width:30px;height:30px}
+.net-grid.small .net-sub{display:none}
+.net-connecting{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:rgba(255,255,255,.82);
+  text-align:center;padding:20px}
+.net-connecting[hidden]{display:none}
+.net-connecting .progress{width:min(320px,70vw)}
+.net-grid.refreshing{opacity:.25;transition:opacity .12s}
+.ctx-menu{position:absolute;z-index:60;min-width:150px;padding:3px;background:var(--face);
+  box-shadow:inset -1px -1px var(--dk), inset 1px 1px var(--face-lt), inset -2px -2px var(--lo), inset 2px 2px var(--hi)}
+.ctx-menu[hidden]{display:none}
+.ctx-menu button{display:block;width:100%;text-align:left;padding:6px 12px}
+.ctx-menu button:hover{background:var(--sel);color:#fff}
+
+/* ---------- Dial-Up ---------- */
+.window-dial{width:min(440px,calc(100vw - 24px));left:260px;top:90px}
+.dial-pane{padding:16px 20px 14px;display:flex;flex-direction:column;gap:11px}
+.dial-pane[hidden]{display:none}
+.dial-head{display:flex;gap:14px;align-items:center}
+.dial-head p{margin:0;font-size:14px}
+.dial-big-ico{display:inline-grid;place-items:center;flex:none}
+.dial-big-ico svg{width:54px;height:54px}
+.modem-anim{animation:modem-blink .5s steps(2) infinite}
+@keyframes modem-blink{50%{opacity:.45}}
+.dial-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.dial-btns .btn95{min-height:38px}
+.dial-stats{border-collapse:collapse;background:#fff;
+  box-shadow:inset -1px -1px var(--hi), inset 1px 1px var(--lo), inset -2px -2px var(--face-lt), inset 2px 2px var(--dk)}
+.dial-stats td{padding:7px 12px;font-size:14px}
+.dial-stats td:last-child{text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}
+.tray-conn{display:grid;place-items:center;width:26px;height:26px;padding:0}
+.tray-conn[hidden]{display:none}
+.tray-conn svg{width:20px;height:20px;display:block}
+.tray-conn .lite{animation:tray-blink .7s steps(2) infinite}
+@keyframes tray-blink{50%{opacity:.15}}
+
+/* ---------- AOL ---------- */
+.window-aol{width:min(860px,calc(100vw - 150px));height:min(640px,calc(100dvh - var(--task-h) - 50px));left:140px;top:40px}
+.aol-signon{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:11px;align-items:center;
+  padding:26px 30px 18px;background:linear-gradient(180deg,#0b3d91,#1463c9 60%,#2f83dd)}
+.aol-signon .fld{width:min(320px,100%);color:#fff;font-weight:bold}
+.aol-logo{display:grid;place-items:center}
+.aol-logo svg{width:120px;height:104px;filter:drop-shadow(2px 3px 0 rgba(0,20,60,.35))}
+.aol-logo.small svg{width:76px;height:66px}
+.aol-tag{color:#fff;font-size:26px;font-weight:bold;margin:0;text-shadow:1px 2px 0 rgba(0,20,60,.4)}
+.aol-signon-btn{min-width:170px;padding:9px 22px;font-size:16px}
+.aol-signon .fineprint{color:#cfe4fb}
+.aol-steps{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;
+  background:linear-gradient(180deg,#0b3d91,#2f83dd);color:#fff;font-size:17px;font-weight:bold}
+.aol-steps[hidden],.aol-main[hidden],.aol-signon[hidden]{display:none}
+.aol-steps .progress{width:min(380px,80vw)}
+.aol-main{flex:1;min-height:0;display:flex;flex-direction:column;background:#e8eef7}
+.aol-toolbar{flex:none;display:flex;gap:5px;flex-wrap:wrap;padding:7px 8px;background:linear-gradient(180deg,#dcecfb,#bcd8f5);
+  border-bottom:1px solid #8fb6dd}
+.aol-tool{position:relative;min-height:40px;padding:5px 16px;font-weight:bold;color:#0b3d75;background:#fff;
+  border:1px solid #8fb6dd;border-radius:6px}
+.aol-tool:hover{background:#e3effc}
+.aol-tool .badge{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;
+  background:#e03131;color:#fff;font-size:12px;display:grid;place-items:center}
+.aol-tool .badge[hidden]{display:none}
+.aol-keyword{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff7d6;border-bottom:1px solid #d9c26a}
+.aol-keyword label{font-weight:bold;color:#7a5b00}
+.aol-keyword input{flex:1;min-width:0;font:inherit;font-size:15px;padding:7px 10px;border:2px solid #1463c9;background:#fff}
+.aol-body{flex:1;min-height:0;display:flex;gap:0}
+.aol-view{flex:1;min-width:0;overflow:auto;padding:14px}
+.aol-welcome{font-size:30px;font-weight:bold;color:#0b3d91;margin:2px 0 2px}
+.aol-gotmail{font-size:21px;font-weight:bold;color:#c2255c;margin:0 0 12px}
+.aol-channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin-top:10px}
+.channel{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;background:#fff;
+  border:1px solid #b9cfe8;border-radius:10px;font-size:16px;font-weight:bold;color:#0b3d75;min-height:104px}
+.channel:hover{background:#e3effc}
+.channel .ch-ico{font-size:34px;line-height:1}
+.aol-buddy{flex:none;width:196px;border-left:1px solid #b9cfe8;background:#fff;display:flex;flex-direction:column;min-height:0}
+.buddy-head{flex:none;padding:9px 12px;font-weight:bold;color:#0b3d75;background:#dcecfb;border-bottom:1px solid #b9cfe8}
+#aol-buddy-list{overflow:auto;padding:5px}
+.aol-view h3{margin:0 0 10px;color:#0b3d91;font-size:19px}
+.story{background:#fff;border:1px solid #b9cfe8;border-radius:8px;padding:12px 14px;margin:0 0 10px}
+.story h4{margin:0 0 5px;font-size:16px;color:#10243e}
+.story p{margin:0;color:#40536b;font-size:14px;line-height:1.5}
+.mail-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #b9cfe8;
+  border-radius:8px;padding:11px 13px;margin:0 0 8px}
+.mail-row:hover{background:#e3effc}
+.mail-row .mail-from{font-weight:bold;color:#0b3d75;white-space:nowrap}
+.mail-row .mail-subj{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail-row.unread .mail-subj{font-weight:bold}
+.mail-row .mail-dot{flex:none;width:10px;height:10px;border-radius:50%;background:transparent}
+.mail-row.unread .mail-dot{background:#1463c9}
+.mail-read{background:#fff;border:1px solid #b9cfe8;border-radius:8px;padding:16px}
+.mail-read h4{margin:0 0 4px;font-size:18px;color:#10243e}
+.mail-read .mail-meta{color:#5a718c;margin:0 0 12px;font-size:13px}
+.mail-read .mail-body{white-space:pre-wrap;font-size:15px;line-height:1.6}
+.mail-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.reply-box{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.reply-box[hidden]{display:none}
+.reply-box textarea{font:inherit;font-size:15px;padding:9px 11px;border:1px solid #8fb6dd;min-height:86px;resize:vertical}
+.room-wrap{display:flex;flex-direction:column;height:100%;min-height:320px}
+.room-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.room-people{color:#5a718c;font-size:13px}
+.room-msgs{flex:1;min-height:180px;overflow:auto;background:#fff;border:1px solid #b9cfe8;border-radius:8px;
+  padding:11px 13px;margin:8px 0}
+.room-msg{margin:0 0 7px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.room-msg b{margin-right:7px}
+.room-input-row{display:flex;gap:7px}
+.room-input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #8fb6dd;background:#fff}
+.kw-help{background:#fff;border:1px solid #b9cfe8;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.9}
+.kw-help code{background:#eef5fd;padding:1px 7px;border-radius:4px;font-family:"Courier New",monospace}
+.aol-toast{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:30;background:#0b3d91;color:#fff;
+  font-weight:bold;padding:11px 20px;border-radius:8px;box-shadow:0 4px 14px rgba(0,20,60,.4);font-size:16px}
+.aol-toast[hidden]{display:none}
+
+@media (max-width:720px){
+  .window-msn,.window-net,.window-dial,.window-aol,.window-chat{
+    left:6px!important;right:6px;width:auto!important;top:126px;
+    height:calc(100dvh - var(--task-h) - 134px)}
+  .window-dial{height:auto;max-height:calc(100dvh - var(--task-h) - 134px)}
+  .chat-side{display:none}
+  .chat-tool{min-height:44px}
+  .chat-send{min-width:68px}
+  .net-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));padding:12px}
+  .net-item{min-height:108px}
+  .aol-buddy{display:none}
+  .aol-buddy.open{display:flex;position:absolute;right:0;top:0;bottom:0;z-index:20;box-shadow:-4px 0 14px rgba(0,20,60,.25)}
+  .aol-body{position:relative}
+  .aol-welcome{font-size:25px}
+  .channel{min-height:92px}
+  .contact{padding:10px}
+  .msn-login{padding:14px 20px}
+}
