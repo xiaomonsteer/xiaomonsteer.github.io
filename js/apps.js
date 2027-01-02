@@ -1,5 +1,6 @@
 // App list. Add an app: one entry here + one preview image in img/.
 // icon: key into the pixel-icon set in js/app.js.
+// external: true = leaves the desktop; gets an external-link badge.
 (function (root) {
   "use strict";
   var APPS = [
@@ -8,21 +9,21 @@
       href: "/xiaobai/",
       img: "img/xiaobai.webp",
       action: "Play",
-      icon: "xiaobai",
+      icon: "xiaobai", external: true,
     },
     {
       name: "Countdown",
       href: "/countdown/",
       img: "img/countdown.webp",
       action: "Open",
-      icon: "countdown",
+      icon: "countdown", external: true,
     },
     {
       name: "Tetris",
       href: "/tetris/",
       img: "img/tetris.webp",
       action: "Play",
-      icon: "tetris",
+      icon: "tetris", external: true,
     },
   ];
   if (typeof module !== "undefined" && module.exports) {
