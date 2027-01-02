@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xiaomonsteer</title>
-<meta name="description" content="xiaomonsteer — Xiaobai, Countdown, Tetris.">
+<meta name="description" content="xiaomonsteer — Xiaobai, Countdown, Tetris, Calculator, Notepad, Minesweeper.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,14 +14,14 @@
   <nav class="icons" id="icons" aria-label="Desktop"></nav>
 
   <!-- Main window -->
-  <section class="window" id="win-main" aria-label="xiaomonsteer">
+  <section class="window" id="win-main" data-title="xiaomonsteer" data-icon="folder" aria-label="xiaomonsteer">
     <div class="titlebar" data-drag>
       <span class="title-ico" data-icon="folder" aria-hidden="true"></span>
       <span class="title-text">xiaomonsteer</span>
       <span class="title-btns">
-        <button type="button" class="tbtn" data-win="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
-        <button type="button" class="tbtn" data-win="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
-        <button type="button" class="tbtn" data-win="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
       </span>
     </div>
     <div class="menubar">
@@ -64,13 +64,238 @@
     </div>
   </section>
 
-  <!-- Small window: About / Recycle Bin -->
-  <section class="window window-small" id="win-small" aria-label="About" hidden>
+  <!-- Calculator -->
+  <section class="window window-calc" id="win-calc" data-title="Calculator" data-icon="calculator" aria-label="Calculator" hidden>
     <div class="titlebar" data-drag>
-      <span class="title-ico" data-icon="folder" aria-hidden="true"></span>
+      <span class="title-ico" data-icon="calculator" aria-hidden="true"></span>
+      <span class="title-text">Calculator</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>V</u>iew</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-calc="mode-std"><span class="check" data-check="std"></span>Standard</button>
+          <button type="button" role="menuitem" data-calc="mode-sci"><span class="check" data-check="sci"></span>Scientific</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-calc="history"><span class="check" data-check="hist"></span>History</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>E</u>dit</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-calc="copy">Copy<span class="shortcut">Ctrl+C</span></button>
+          <button type="button" role="menuitem" data-calc="paste">Paste<span class="shortcut">Ctrl+V</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-calc="clear-history">Clear History</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-calc="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="calc-body">
+      <div class="calc-main">
+        <div class="calc-display" aria-live="polite">
+          <span class="calc-ind" id="calc-mem" aria-hidden="true"></span>
+          <span class="calc-ind calc-deg" id="calc-deg" aria-hidden="true">DEG</span>
+          <div class="calc-expr" id="calc-expr"></div>
+          <div class="calc-result" id="calc-result">0</div>
+        </div>
+        <div class="calc-pad">
+          <div class="calc-sci" id="calc-sci"></div>
+          <div class="calc-std" id="calc-std"></div>
+        </div>
+      </div>
+      <aside class="calc-history" id="calc-history" aria-label="History">
+        <div class="hist-head"><span>History</span>
+          <button type="button" class="hist-clear" data-calc="clear-history">Clear</button>
+        </div>
+        <div class="hist-list" id="hist-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Notepad -->
+  <section class="window window-note" id="win-note" data-title="Notepad" data-icon="notepad" aria-label="Notepad" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="notepad" aria-hidden="true"></span>
+      <span class="title-text" id="note-title">Untitled - Notepad</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ile</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-note="new">New<span class="shortcut">Ctrl+N</span></button>
+          <button type="button" role="menuitem" data-note="open">Open...<span class="shortcut">Ctrl+O</span></button>
+          <button type="button" role="menuitem" data-note="save">Save<span class="shortcut">Ctrl+S</span></button>
+          <button type="button" role="menuitem" data-note="saveas">Save As...</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>E</u>dit</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-note="undo">Undo<span class="shortcut">Ctrl+Z</span></button>
+          <button type="button" role="menuitem" data-note="redo">Redo<span class="shortcut">Ctrl+Y</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-note="cut">Cut<span class="shortcut">Ctrl+X</span></button>
+          <button type="button" role="menuitem" data-note="copy">Copy<span class="shortcut">Ctrl+C</span></button>
+          <button type="button" role="menuitem" data-note="paste">Paste<span class="shortcut">Ctrl+V</span></button>
+          <button type="button" role="menuitem" data-note="all">Select All<span class="shortcut">Ctrl+A</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-note="timedate">Time/Date<span class="shortcut">F5</span></button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>S</u>earch</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-note="find">Find...<span class="shortcut">Ctrl+F</span></button>
+          <button type="button" role="menuitem" data-note="replace">Replace...<span class="shortcut">Ctrl+H</span></button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>V</u>iew</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-note="wrap"><span class="check" data-check="wrap"></span>Word Wrap</button>
+          <button type="button" role="menuitem" data-note="status"><span class="check" data-check="status"></span>Status Bar</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-note="font-plus">Font +</button>
+          <button type="button" role="menuitem" data-note="font-minus">Font -</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-note="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="note-bar" id="note-findbar" hidden>
+      <label>Find <input type="text" id="find-q" autocomplete="off"></label>
+      <label id="replace-wrap">With <input type="text" id="find-r" autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" id="find-case"> Match case</label>
+      <button type="button" class="btn95 btn-sm" id="find-next">Find Next</button>
+      <button type="button" class="btn95 btn-sm" id="find-rep">Replace</button>
+      <button type="button" class="btn95 btn-sm" id="find-all">Replace All</button>
+      <span class="note-msg" id="find-msg" aria-live="polite"></span>
+      <button type="button" class="tbtn" id="find-close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+    </div>
+    <div class="note-bar" id="note-savebar" hidden>
+      <label>File name <input type="text" id="save-name" autocomplete="off"></label>
+      <button type="button" class="btn95 btn-sm" id="save-go">Save</button>
+      <button type="button" class="btn95 btn-sm" id="save-cancel">Cancel</button>
+    </div>
+    <textarea class="note-text" id="note-text" aria-label="Notepad text" spellcheck="false"
+      placeholder="Type here."></textarea>
+    <div class="statusbar" id="note-status">
+      <span class="status-cell" id="note-pos">Ln 1, Col 1</span>
+      <span class="status-cell grow" id="note-count">0 words, 0 chars</span>
+      <span class="status-cell" id="note-saved">Ready</span>
+    </div>
+    <div class="note-confirm" id="note-confirm" hidden>
+      <div class="confirm-box" role="alertdialog" aria-label="Notepad">
+        <p id="confirm-text">Save changes?</p>
+        <div class="confirm-btns">
+          <button type="button" class="btn95 btn-sm" id="confirm-save">Save</button>
+          <button type="button" class="btn95 btn-sm" id="confirm-no">Don't Save</button>
+          <button type="button" class="btn95 btn-sm" id="confirm-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="note-file" accept=".txt,.md,.log,text/plain" hidden>
+  </section>
+
+  <!-- Minesweeper -->
+  <section class="window window-mine" id="win-mine" data-title="Minesweeper" data-icon="mine" aria-label="Minesweeper" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="mine" aria-hidden="true"></span>
+      <span class="title-text">Minesweeper</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>G</u>ame</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-mine="new">New<span class="shortcut">F2</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-mine="beginner"><span class="check" data-check="lv-beginner"></span>Beginner</button>
+          <button type="button" role="menuitem" data-mine="intermediate"><span class="check" data-check="lv-intermediate"></span>Intermediate</button>
+          <button type="button" role="menuitem" data-mine="expert"><span class="check" data-check="lv-expert"></span>Expert</button>
+          <button type="button" role="menuitem" data-mine="custom"><span class="check" data-check="lv-custom"></span>Custom...</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-mine="marks"><span class="check" data-check="marks"></span>Marks (?)</button>
+          <button type="button" role="menuitem" data-mine="best">Best Times...</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-mine="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="note-bar" id="mine-custombar" hidden>
+      <label>Width <input type="number" id="custom-w" min="8" max="40" value="20"></label>
+      <label>Height <input type="number" id="custom-h" min="8" max="24" value="14"></label>
+      <label>Mines <input type="number" id="custom-m" min="10" max="300" value="60"></label>
+      <button type="button" class="btn95 btn-sm" id="custom-go">OK</button>
+      <button type="button" class="btn95 btn-sm" id="custom-cancel">Cancel</button>
+    </div>
+    <div class="mine-body">
+      <div class="mine-panel">
+        <span class="led" id="mine-count" aria-label="Mines left">010</span>
+        <button type="button" class="btn95 face-btn" id="mine-face" aria-label="New game"></button>
+        <span class="led" id="mine-time" aria-label="Time">000</span>
+      </div>
+      <div class="mine-scroll">
+        <div class="mine-board" id="mine-board" role="grid" aria-label="Mine field"></div>
+      </div>
+      <div class="mine-foot">
+        <button type="button" class="btn95 btn-sm" id="mine-flagmode" aria-pressed="false"><span class="flag-glyph" aria-hidden="true">⚑</span> Flag</button>
+        <span class="mine-status" id="mine-status">Beginner</span>
+      </div>
+    </div>
+    <div class="note-confirm" id="mine-best" hidden>
+      <div class="confirm-box" role="dialog" aria-label="Best Times">
+        <p><b>Best Times</b></p>
+        <table class="best-table">
+          <tr><td>Beginner</td><td id="best-beginner">-</td></tr>
+          <tr><td>Intermediate</td><td id="best-intermediate">-</td></tr>
+          <tr><td>Expert</td><td id="best-expert">-</td></tr>
+        </table>
+        <div class="confirm-btns">
+          <button type="button" class="btn95 btn-sm" id="best-reset">Reset</button>
+          <button type="button" class="btn95 btn-sm" id="best-close">OK</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Small window: About / Recycle Bin -->
+  <section class="window window-small" id="win-small" data-title="About" data-icon="computer" aria-label="About" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" id="small-title-ico" data-icon="computer" aria-hidden="true"></span>
       <span class="title-text" id="small-title">About</span>
       <span class="title-btns">
-        <button type="button" class="tbtn" data-small="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
       </span>
     </div>
     <div class="small-body">
@@ -79,7 +304,7 @@
     </div>
     <div class="small-foot">
       <a class="btn95" id="small-link" href="https://github.com/xiaomonsteer">GitHub</a>
-      <button type="button" class="btn95" data-small="close">OK</button>
+      <button type="button" class="btn95" data-wm="close">OK</button>
     </div>
   </section>
 
@@ -95,14 +320,14 @@
     <span class="start-flag" data-icon="flag" aria-hidden="true"></span>Start
   </button>
   <span class="task-sep" aria-hidden="true"></span>
-  <button type="button" class="task-btn active" id="task-main">
-    <span class="task-ico" data-icon="folder" aria-hidden="true"></span><span>xiaomonsteer</span>
-  </button>
-  <span class="task-spacer"></span>
+  <div class="task-btns" id="task-btns"></div>
   <span class="tray"><span class="tray-ico" data-icon="speaker" aria-hidden="true"></span><time id="clock"></time></span>
 </footer>
 
 <script src="js/apps.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/notepad-core.js"></script>
+<script src="js/mines.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
