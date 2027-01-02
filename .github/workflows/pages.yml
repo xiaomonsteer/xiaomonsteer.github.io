@@ -28,7 +28,7 @@ jobs:
           mkdir -p _site/css _site/js _site/img
           cp index.html favicon.svg _site/
           cp css/style.css _site/css/
-          cp js/apps.js js/app.js _site/js/
+          cp js/*.js _site/js/
           cp img/*.webp _site/img/
       - uses: actions/upload-pages-artifact@v3
         with:
