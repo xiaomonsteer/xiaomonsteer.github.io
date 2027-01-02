@@ -99,6 +99,62 @@
       '<path d="M5 12h5l8-7v22l-8-7H5z" fill="#e8e8e8" stroke="#000"/>' +
       '<path d="M21 11a7 7 0 0 1 0 10M24 8a11 11 0 0 1 0 16" fill="none" stroke="#000080" stroke-width="2"/>'
     ),
+    msn: svg(
+      '<circle cx="21" cy="9" r="5" fill="#7ac74f" stroke="#1d5c1d"/>' +
+      '<path d="M13 29c0-8 4-13 8-13s8 5 8 13z" fill="#7ac74f" stroke="#1d5c1d"/>' +
+      '<circle cx="11" cy="12" r="4" fill="#3f9be0" stroke="#144a75"/>' +
+      '<path d="M4 29c0-6 3-10 7-10s7 4 7 10z" fill="#3f9be0" stroke="#144a75"/>' +
+      '<path d="M19 7l1.5 2L22 7M9 10l1.2 1.6L11.5 10" stroke="#fff" fill="none" stroke-width="1.2"/>'
+    ),
+    network: svg(
+      '<circle cx="16" cy="14" r="11" fill="#7ad0ff" stroke="#000"/>' +
+      '<path d="M8 10c3-2 6 0 5 3s-5 2-6 0zM17 6c4 0 7 3 6 6s-6 1-7-2zM11 19c3-1 6 1 5 4s-6 1-6-2z" fill="#3fae4a"/>' +
+      '<path d="M5 14h22M16 3c-4 4-4 18 0 22M16 3c4 4 4 18 0 22" fill="none" stroke="#1463c9" stroke-width="1.2"/>' +
+      '<rect x="2" y="23" width="11" height="8" fill="#d8d4c4" stroke="#000"/><rect x="4" y="25" width="7" height="4" fill="#008080"/>' +
+      '<rect x="19" y="23" width="11" height="8" fill="#d8d4c4" stroke="#000"/><rect x="21" y="25" width="7" height="4" fill="#ffe27a"/>'
+    ),
+    dialup: svg(
+      '<rect x="8" y="4" width="20" height="16" fill="#d8d4c4" stroke="#000"/>' +
+      '<rect x="11" y="7" width="14" height="10" fill="#bfe3ff" stroke="#000"/>' +
+      '<path d="M13 15c2-4 8-4 10 0" fill="none" stroke="#1463c9" stroke-width="2"/>' +
+      '<rect x="15" y="20" width="6" height="3" fill="#b8b4a4" stroke="#000"/>' +
+      '<rect x="10" y="23" width="16" height="3" fill="#d8d4c4" stroke="#000"/>' +
+      '<path d="M3 18c-1 6 4 11 10 12l2-4-5-3-2 2c-2-1-3-3-3-5l2-1-1-4z" fill="#f2c531" stroke="#000"/>'
+    ),
+    aol: svg(
+      '<path d="M16 3l13 26H3z" fill="none" stroke="#1463c9" stroke-width="3.4" stroke-linejoin="round"/>' +
+      '<circle cx="18" cy="14" r="2.6" fill="#1463c9"/>' +
+      '<path d="M17 17l-3 5 4 2-1 5M14 22l-4 1M18 24l4 3M16 19l5-2" stroke="#1463c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    ),
+    conn: svg(
+      '<rect x="1" y="6" width="13" height="11" fill="#d8d4c4" stroke="#000"/>' +
+      '<rect x="3" y="8" width="9" height="7" fill="#bfe3ff" stroke="#000"/>' +
+      '<rect x="18" y="15" width="13" height="11" fill="#d8d4c4" stroke="#000"/>' +
+      '<rect x="20" y="17" width="9" height="7" fill="#ffe9b8" stroke="#000"/>' +
+      '<circle class="lite" cx="6" cy="11" r="1.8" fill="#2fbf3f"/>' +
+      '<circle class="lite" cx="25" cy="20" r="1.8" fill="#e8590c"/>'
+    ),
+    ext: svg(
+      '<path d="M7 5h12v4H11v14h14v-8h4v12H7z" fill="#fff" stroke="#000"/>' +
+      '<path d="M17 4h11v11h-4V9l-8 8-3-3 8-8h-4z" fill="#1463c9" stroke="#000"/>'
+    ),
+    lock: svg(
+      '<rect x="7" y="14" width="18" height="14" fill="#f2c531" stroke="#000"/>' +
+      '<path d="M11 14v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#555" stroke-width="3.4"/>' +
+      '<circle cx="16" cy="20" r="2.6" fill="#000"/><rect x="15" y="20" width="2" height="5" fill="#000"/>'
+    ),
+    txtfile: svg(
+      '<path d="M8 2h12l6 6v22H8z" fill="#fff" stroke="#000"/>' +
+      '<path d="M20 2v6h6" fill="#d8d4c4" stroke="#000"/>' +
+      '<path d="M12 13h10M12 17h10M12 21h7M12 25h9" stroke="#7aa7d9" stroke-width="2"/>'
+    ),
+    imgfile: svg(
+      '<path d="M8 2h12l6 6v22H8z" fill="#fff" stroke="#000"/>' +
+      '<path d="M20 2v6h6" fill="#d8d4c4" stroke="#000"/>' +
+      '<rect x="11" y="12" width="12" height="12" fill="#bfe3ff" stroke="#000"/>' +
+      '<circle cx="15" cy="16" r="2" fill="#f2c531"/>' +
+      '<path d="M11 24l4-5 3 3 2-2 3 4z" fill="#3fae4a"/>'
+    ),
     github: svg(
       '<circle cx="16" cy="16" r="13" fill="#24292f"/>' +
       '<path d="M10 8l-2-4 6 3M22 8l2-4-6 3" fill="#24292f"/>' +
@@ -299,7 +355,10 @@
     var a = document.createElement("a");
     a.className = "card";
     a.href = app.href;
+    a.setAttribute("aria-label", app.name + (app.external ? " (external link)" : ""));
+    a.title = app.name + (app.external ? " (external link)" : "");
     a.innerHTML =
+      (app.external ? '<span class="ext-badge" aria-hidden="true">' + ICONS.ext + "</span>" : "") +
       '<span class="frame"><img src="' + app.img + '" alt="" width="1200" height="900"' +
       (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + "></span>" +
       '<span class="row">' + (ICONS[app.icon] || "") +
@@ -313,32 +372,44 @@
 
   /* ---------- desktop icons ---------- */
   var icons = $("icons");
-  function dicon(icon, label, href, onClick) {
+  function dicon(icon, label, href, onClick, external, fullLabel) {
     var el = document.createElement(href ? "a" : "button");
     el.className = "dicon";
     if (href) el.href = href;
     else el.type = "button";
-    el.innerHTML = ICONS[icon] + '<span class="lbl">' + label + "</span>";
+    var name = fullLabel || label;
+    el.title = name + (external ? " (external link)" : "");
+    el.setAttribute("aria-label", name + (external ? " (external link)" : ""));
+    el.innerHTML = ICONS[icon] +
+      (external ? '<span class="ext-badge" aria-hidden="true">' + ICONS.ext + "</span>" : "") +
+      '<span class="lbl">' + label + "</span>";
     if (onClick) el.addEventListener("click", onClick);
     icons.appendChild(el);
     return el;
   }
   dicon("computer", "My Computer", null, function () { openWin("win-main"); });
-  APPS.forEach(function (app) { dicon(app.icon, app.name, app.href); });
+  dicon("network", "Network", null, function () { openWin("win-net"); }, false, "Network Neighborhood");
+  APPS.forEach(function (app) { dicon(app.icon, app.name, app.href, null, app.external); });
   dicon("calculator", "Calculator", null, function () { openWin("win-calc"); });
   dicon("notepad", "Notepad", null, function () { openWin("win-note"); });
   dicon("mine", "Minesweeper", null, function () { openWin("win-mine"); });
   dicon("paint", "Paint", null, function () { openWin("win-paint"); });
+  dicon("msn", "MSN", null, function () { openWin("win-msn"); }, false, "MSN Messenger");
+  dicon("aol", "AOL", null, function () { openWin("win-aol"); });
+  dicon("dialup", "Dial-Up", null, function () { openWin("win-dial"); }, false, "Dial-Up Networking");
   dicon("recycle", "Recycle Bin", null, function () {
     openSmall("Recycle Bin", "recycle", "Empty.", false);
   });
 
   /* ---------- menus: File / Start ---------- */
-  function menuLink(parent, icon, label, href) {
+  function menuLink(parent, icon, label, href, external) {
     var a = document.createElement("a");
     a.href = href;
     a.setAttribute("role", "menuitem");
-    a.innerHTML = ICONS[icon] + "<span>" + label + "</span>";
+    a.title = label + (external ? " (external link)" : "");
+    a.setAttribute("aria-label", label + (external ? " (external link)" : ""));
+    a.innerHTML = ICONS[icon] + "<span>" + label + "</span>" +
+      (external ? '<span class="menu-ext" aria-hidden="true">' + ICONS.ext + "</span>" : "");
     parent.appendChild(a);
     return a;
   }
@@ -352,23 +423,31 @@
     return b;
   }
   var fileMenu = $("menu-file");
-  APPS.forEach(function (app) { menuLink(fileMenu, app.icon, app.name, app.href); });
+  APPS.forEach(function (app) { menuLink(fileMenu, app.icon, app.name, app.href, app.external); });
   fileMenu.insertAdjacentHTML("beforeend", '<div class="menu-sep"></div>');
   menuBtn(fileMenu, "calculator", "Calculator", function () { openWin("win-calc"); });
   menuBtn(fileMenu, "notepad", "Notepad", function () { openWin("win-note"); });
   menuBtn(fileMenu, "mine", "Minesweeper", function () { openWin("win-mine"); });
   menuBtn(fileMenu, "paint", "Paint", function () { openWin("win-paint"); });
+  menuBtn(fileMenu, "msn", "MSN Messenger", function () { openWin("win-msn"); });
+  menuBtn(fileMenu, "network", "Network Neighborhood", function () { openWin("win-net"); });
+  menuBtn(fileMenu, "dialup", "Dial-Up Networking", function () { openWin("win-dial"); });
+  menuBtn(fileMenu, "aol", "AOL", function () { openWin("win-aol"); });
   fileMenu.insertAdjacentHTML("beforeend", '<div class="menu-sep"></div>');
-  menuLink(fileMenu, "github", "GitHub", "https://github.com/xiaomonsteer");
+  menuLink(fileMenu, "github", "GitHub", "https://github.com/xiaomonsteer", true);
 
   var startItems = $("start-items");
-  APPS.forEach(function (app) { menuLink(startItems, app.icon, app.name, app.href); });
+  APPS.forEach(function (app) { menuLink(startItems, app.icon, app.name, app.href, app.external); });
   startItems.insertAdjacentHTML("beforeend", '<div class="menu-sep"></div>');
   menuBtn(startItems, "calculator", "Calculator", function () { closeStart(); openWin("win-calc"); });
   menuBtn(startItems, "notepad", "Notepad", function () { closeStart(); openWin("win-note"); });
   menuBtn(startItems, "mine", "Minesweeper", function () { closeStart(); openWin("win-mine"); });
   menuBtn(startItems, "paint", "Paint", function () { closeStart(); openWin("win-paint"); });
-  menuLink(startItems, "github", "GitHub", "https://github.com/xiaomonsteer");
+  menuBtn(startItems, "msn", "MSN Messenger", function () { closeStart(); openWin("win-msn"); });
+  menuBtn(startItems, "network", "Network Neighborhood", function () { closeStart(); openWin("win-net"); });
+  menuBtn(startItems, "dialup", "Dial-Up Networking", function () { closeStart(); openWin("win-dial"); });
+  menuBtn(startItems, "aol", "AOL", function () { closeStart(); openWin("win-aol"); });
+  menuLink(startItems, "github", "GitHub", "https://github.com/xiaomonsteer", true);
   menuBtn(startItems, "computer", "My Computer", function () { closeStart(); openWin("win-main"); });
 
   /* ---------- menu open/close (all windows) ---------- */
@@ -2666,6 +2745,1640 @@
   };
 
 
+
+  /* ================= shared sound (synthesized, no samples) ================= */
+  var soundOn = true;
+  try {
+    var savedSound = JSON.parse(localStorage.getItem("xms.sound") || "null");
+    if (savedSound && savedSound.on === false) soundOn = false;
+  } catch (e) {}
+  var audioCtx = null, masterGain = null, liveNodes = [];
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.5;
+      masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function trackNode(n) { liveNodes.push(n); return n; }
+  function stopSounds() {
+    liveNodes.forEach(function (n) {
+      try { n.stop(); } catch (e) {}
+      try { n.disconnect(); } catch (e) {}
+    });
+    liveNodes = [];
+  }
+  function tone(freq, t0, dur, type, vol, slideTo) {
+    if (!soundOn) return;
+    var ctx = ensureAudio(); if (!ctx) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.012);
+    g.gain.setValueAtTime(vol || 0.08, t0 + Math.max(0.012, dur - 0.03));
+    g.gain.linearRampToValueAtTime(0, t0 + dur);
+    o.connect(g); g.connect(masterGain);
+    trackNode(o);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function noiseBurst(t0, dur, vol, filterFreq) {
+    if (!soundOn) return;
+    var ctx = ensureAudio(); if (!ctx) return;
+    var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var f = ctx.createBiquadFilter(); f.type = "bandpass";
+    f.frequency.value = filterFreq || 1800; f.Q.value = 0.7;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.05, t0 + 0.02);
+    g.gain.setValueAtTime(vol || 0.05, t0 + Math.max(0.02, dur - 0.04));
+    g.gain.linearRampToValueAtTime(0, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(masterGain);
+    trackNode(src);
+    src.start(t0); src.stop(t0 + dur + 0.05);
+  }
+  function nowT() { var ctx = ensureAudio(); return ctx ? ctx.currentTime : 0; }
+  function dingSound() {
+    if (!soundOn) return;
+    var t = nowT() + 0.01;
+    tone(1318, t, 0.16, "sine", 0.07);
+    tone(1760, t + 0.11, 0.28, "sine", 0.07);
+  }
+  function buzzSound() {
+    if (!soundOn) return;
+    var t = nowT() + 0.01;
+    for (var i = 0; i < 5; i++) tone(95, t + i * 0.09, 0.07, "square", 0.09);
+  }
+  function winkSound() {
+    if (!soundOn) return;
+    var t = nowT() + 0.01;
+    [880, 1174, 1568].forEach(function (f, i) { tone(f, t + i * 0.09, 0.16, "triangle", 0.08); });
+  }
+  function mailSound() {
+    if (!soundOn) return;
+    var t = nowT() + 0.01;
+    tone(1046, t, 0.14, "triangle", 0.09);
+    tone(1318, t + 0.12, 0.14, "triangle", 0.09);
+    tone(1568, t + 0.24, 0.34, "triangle", 0.09);
+  }
+  function setSound(on) {
+    soundOn = !!on;
+    try { localStorage.setItem("xms.sound", JSON.stringify({ on: soundOn })); } catch (e) {}
+    var chk = document.querySelector('[data-mcheck="sound"]');
+    if (chk) chk.textContent = soundOn ? "✓" : "";
+    var btn = $("aol-sound-btn");
+    if (btn) btn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (!soundOn) stopSounds();
+  }
+
+  /* modem handshake, synthesized per phase */
+  function modemPhaseSound(phase, number) {
+    if (!soundOn) return;
+    stopSounds();
+    var t = nowT() + 0.03, i;
+    if (phase === "dialing") {
+      tone(350, t, 0.85, "sine", 0.05);
+      tone(440, t, 0.85, "sine", 0.05);
+      var tones = window.DialCore.dtmfTones(number || "5551995");
+      tones.forEach(function (pair, j) {
+        var tt = t + 0.95 + j * 0.17;
+        tone(pair[0], tt, 0.12, "sine", 0.055);
+        tone(pair[1], tt, 0.12, "sine", 0.055);
+      });
+      var ringAt = t + 0.95 + tones.length * 0.17 + 0.25;
+      tone(440, ringAt, 0.7, "sine", 0.045);
+      tone(480, ringAt, 0.7, "sine", 0.045);
+    } else if (phase === "verifying") {
+      tone(2100, t, 0.55, "sine", 0.05);
+      noiseBurst(t + 0.5, 0.5, 0.035, 2400);
+      for (i = 0; i < 9; i++) {
+        var f = 900 + Math.random() * 1600;
+        tone(f, t + 0.65 + i * 0.13, 0.11, "square", 0.028, f * (0.7 + Math.random() * 0.7));
+      }
+      noiseBurst(t + 1.75, 0.35, 0.045, 1500);
+      tone(2250, t + 1.8, 0.3, "sine", 0.04, 1800);
+    } else if (phase === "logging") {
+      for (i = 0; i < 6; i++) {
+        tone(1200 + i * 160, t + i * 0.14, 0.1, "triangle", 0.04);
+        if (i % 2) noiseBurst(t + i * 0.14, 0.09, 0.022, 2600);
+      }
+      tone(1568, t + 0.95, 0.3, "sine", 0.06);
+    }
+  }
+  function disconnectSound() {
+    if (!soundOn) return;
+    stopSounds();
+    var t = nowT() + 0.01;
+    tone(1200, t, 0.12, "square", 0.035, 500);
+    noiseBurst(t + 0.1, 0.18, 0.03, 900);
+    tone(350, t + 0.32, 0.3, "sine", 0.04);
+    tone(440, t + 0.32, 0.3, "sine", 0.04);
+  }
+
+  /* ================= Dial-Up Networking (fake) ================= */
+  var DialCore = window.DialCore;
+  var dial = {
+    state: "idle", speed: 0, since: 0, bytesIn: 0, bytesOut: 0,
+    timers: [], tickTimer: null, pending: null, muted: false,
+  };
+  function dialClearTimers() {
+    dial.timers.forEach(clearTimeout);
+    dial.timers = [];
+  }
+  function dialShow(pane) {
+    $("dial-form").hidden = pane !== "form";
+    $("dial-progress").hidden = pane !== "progress";
+    $("dial-connected").hidden = pane !== "connected";
+    $("dial-title").textContent =
+      pane === "connected" ? "Connected" :
+      pane === "progress" ? "Connecting..." : "Connect To";
+    setWinTitle("win-dial", $("dial-title").textContent);
+  }
+  function dialProgress(pct) { $("dial-progress-bar").style.width = pct + "%"; }
+  function dialSetState(next) {
+    dial.state = next;
+    $("dial-status-text").textContent = DialCore.STATUS_TEXT[next] || next;
+  }
+  function dialFinish() {
+    dialClearTimers();
+    stopSounds();
+    dialSetState("connected");
+    dial.speed = DialCore.pickSpeed();
+    dial.since = Date.now();
+    dial.bytesIn = 1200 + Math.floor(Math.random() * 3000);
+    dial.bytesOut = 600 + Math.floor(Math.random() * 1500);
+    $("dial-speed").textContent = "Connected at " + DialCore.speedLabel(dial.speed);
+    $("dial-speed-note").textContent = DialCore.speedNote(dial.speed);
+    dialShow("connected");
+    $("tray-conn").hidden = false;
+    dingSound();
+    clearInterval(dial.tickTimer);
+    dial.tickTimer = setInterval(function () {
+      if (dial.state !== "connected") return;
+      dial.bytesIn += Math.floor(Math.random() * 2600);
+      dial.bytesOut += Math.floor(Math.random() * 900);
+      $("dial-duration").textContent = DialCore.formatDuration((Date.now() - dial.since) / 1000);
+      $("dial-bytes-in").textContent = DialCore.formatBytes(dial.bytesIn);
+      $("dial-bytes-out").textContent = DialCore.formatBytes(dial.bytesOut);
+    }, 1000);
+    $("dial-duration").textContent = "0:00:00";
+    $("dial-bytes-in").textContent = DialCore.formatBytes(dial.bytesIn);
+    $("dial-bytes-out").textContent = DialCore.formatBytes(dial.bytesOut);
+    var cb = dial.pending;
+    dial.pending = null;
+    if (cb) setTimeout(cb, 350);
+  }
+  function dialRunPhases() {
+    var phases = [
+      ["dialing", 3000, 34],
+      ["verifying", 2300, 68],
+      ["logging", 1500, 92],
+    ];
+    var at = 0;
+    phases.forEach(function (ph, i) {
+      dial.timers.push(setTimeout(function () {
+        if (!DialCore.isConnecting(dial.state)) return;
+        dialSetState(ph[0]);
+        dialProgress(ph[2]);
+        if (!dial.muted) modemPhaseSound(ph[0], $("dial-number").value);
+      }, at));
+      at += ph[1];
+      if (i < phases.length - 1) {
+        dial.timers.push(setTimeout(function () {
+          dial.state = DialCore.transition(dial.state, "next");
+        }, at - 10));
+      }
+    });
+    dial.timers.push(setTimeout(function () {
+      if (DialCore.isConnecting(dial.state)) dialFinish();
+    }, at));
+  }
+  function startDial(onConnected) {
+    openWin("win-dial");
+    if (dial.state === "connected") {
+      dialShow("connected");
+      if (onConnected) setTimeout(onConnected, 200);
+      return;
+    }
+    if (onConnected) dial.pending = onConnected;
+    if (DialCore.isConnecting(dial.state)) { dialShow("progress"); return; }
+    ensureAudio();
+    dial.state = DialCore.transition(dial.state, "connect");
+    dialShow("progress");
+    dialProgress(6);
+    dialRunPhases();
+  }
+  function dialCancel(mom) {
+    dialClearTimers();
+    stopSounds();
+    dial.state = DialCore.transition(dial.state, mom ? "fail" : "cancel");
+    if (dial.state !== "idle") dial.state = "idle";
+    dial.pending = null;
+    dialShow("form");
+    if (mom) {
+      disconnectSound();
+      openSmall("Connection lost", "dialup",
+        "Mom picked up the phone.\nConnection lost.", false);
+    }
+  }
+  function dialDisconnect() {
+    if (dial.state !== "connected") return;
+    dial.state = DialCore.transition(dial.state, "disconnect");
+    clearInterval(dial.tickTimer);
+    $("tray-conn").hidden = true;
+    dialShow("form");
+    disconnectSound();
+  }
+  $("dial-connect").addEventListener("click", function () { startDial(null); });
+  $("dial-cancel").addEventListener("click", function () { closeWin("win-dial"); });
+  $("dial-stop").addEventListener("click", function () { dialCancel(false); });
+  $("dial-skip").addEventListener("click", function () {
+    if (DialCore.isConnecting(dial.state)) dialFinish();
+  });
+  $("dial-mute").addEventListener("click", function () {
+    dial.muted = !dial.muted;
+    this.textContent = dial.muted ? "Unmute" : "Mute";
+    if (dial.muted) stopSounds();
+  });
+  $("dial-disconnect").addEventListener("click", dialDisconnect);
+  $("dial-hide").addEventListener("click", function () { closeWin("win-dial"); });
+  $("dial-props").addEventListener("click", function () {
+    openSmall("Dial properties", "dialup",
+      "Modem: BeefModem 56k\nPort: COM2\nSpeaker volume: Loud\nWait for dial tone: Yes", false);
+  });
+  $("tray-conn").addEventListener("click", function () {
+    openWin("win-dial");
+    if (dial.state === "connected") dialShow("connected");
+  });
+  document.querySelectorAll("[data-dial]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var act = b.getAttribute("data-dial");
+      if (act === "mom") {
+        if (DialCore.isConnecting(dial.state)) dialCancel(true);
+        else openSmall("Mom", "dialup",
+          "Mom is not on the phone right now.\nStart connecting, then try again.", false);
+      } else if (act === "about") {
+        openSmall("About", "dialup",
+          "Dial-Up Networking\nJust for fun. No real dialing.", false);
+      }
+    });
+  });
+  // Gate for MSN/AOL sign-in: connected -> go; else ask Dial / Work Offline.
+  function requireConnection(promptEl, proceed) {
+    if (dial.state === "connected") { proceed(); return; }
+    promptEl.hidden = false;
+    promptEl._proceed = proceed;
+  }
+  function wireConnPrompt(promptEl, dialBtn, offlineBtn) {
+    dialBtn.addEventListener("click", function () {
+      promptEl.hidden = true;
+      var proceed = promptEl._proceed;
+      startDial(proceed);
+    });
+    offlineBtn.addEventListener("click", function () {
+      promptEl.hidden = true;
+      if (promptEl._proceed) promptEl._proceed();
+    });
+  }
+
+  /* ================= avatars + emoticon faces (hand-drawn SVG) ================= */
+  function avatarSvg(id) {
+    var head = '<svg viewBox="0 0 64 64" aria-hidden="true">';
+    if (id === "xiaobai") return head +
+      '<rect width="64" height="64" fill="#ffeef4"/>' +
+      '<path d="M14 64c2-12 8-17 18-17s16 5 18 17z" fill="#fff" stroke="#c9a7b8"/>' +
+      '<path d="M26 47h12l-6 7z" fill="#ffd9c2"/>' +
+      '<ellipse cx="32" cy="30" rx="17" ry="19" fill="#ffe9d2"/>' +
+      '<path d="M14 32c-2-16 6-26 18-26s20 10 18 26c-1-9-4-14-8-16-6 3-14 3-20 0-4 2-7 7-8 16z" fill="#3a2a22"/>' +
+      '<circle cx="20" cy="36" r="3.4" fill="#ffb7a5"/><circle cx="44" cy="36" r="3.4" fill="#ffb7a5"/>' +
+      '<ellipse cx="25" cy="31" rx="3.6" ry="4.4" fill="#fff" stroke="#333"/><ellipse cx="39" cy="31" rx="3.6" ry="4.4" fill="#fff" stroke="#333"/>' +
+      '<circle cx="25.6" cy="32" r="1.9" fill="#222"/><circle cx="39.6" cy="32" r="1.9" fill="#222"/>' +
+      '<path d="M24 41c3 3 13 3 16 0" fill="none" stroke="#a34a5e" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<rect x="28.6" y="41.6" width="6.8" height="6" rx="1" fill="#fff" stroke="#999"/><path d="M32 41.6v6" stroke="#999"/>' +
+      '</svg>';
+    if (id === "xiaohua") return head +
+      '<rect width="64" height="64" fill="#fff4e0"/>' +
+      '<path d="M12 64c2-13 9-19 20-19s18 6 20 19z" fill="#f2762e"/>' +
+      '<path d="M25 45h14l-7 8z" fill="#d99a63"/>' +
+      '<g fill="#5a3421"><circle cx="15" cy="24" r="8"/><circle cx="17" cy="38" r="7"/><circle cx="49" cy="24" r="8"/>' +
+      '<circle cx="47" cy="38" r="7"/><circle cx="24" cy="12" r="8"/><circle cx="40" cy="12" r="8"/><circle cx="32" cy="9" r="8"/></g>' +
+      '<ellipse cx="32" cy="30" rx="15.5" ry="18" fill="#d99a63"/>' +
+      '<path d="M17 26c1-11 7-17 15-17s14 6 15 17c-3-7-7-10-15-10s-12 3-15 10z" fill="#5a3421"/>' +
+      '<circle cx="21" cy="37" r="3" fill="#e88a5a"/><circle cx="43" cy="37" r="3" fill="#e88a5a"/>' +
+      '<path d="M21 30c1.6-2.4 5-2.4 6.6 0M36.4 30c1.6-2.4 5-2.4 6.6 0" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M23 39c3 5 15 5 18 0-1 6-5 8-9 8s-8-2-9-8z" fill="#fff" stroke="#a34a3a"/>' +
+      '<circle cx="16.5" cy="43" r="2.2" fill="#f2c531"/><circle cx="47.5" cy="43" r="2.2" fill="#f2c531"/>' +
+      '</svg>';
+    if (id === "xiaoqiang") return head +
+      '<rect width="64" height="64" fill="#e3f0fb"/>' +
+      '<path d="M8 64c1-14 7-20 14-22l4 6h12l4-6c7 2 13 8 14 22z" fill="#2f6fb2"/>' +
+      '<path d="M22 42c3 5 17 5 20 0l-2 8H24z" fill="#e0aa72"/>' +
+      '<ellipse cx="32" cy="28" rx="15" ry="17.5" fill="#e8b57e"/>' +
+      '<path d="M17 25c0-11 6-17 15-17s15 6 15 17c-2-6-4-8-7-9-5 2-11 2-16 0-3 1-5 3-7 9z" fill="#222"/>' +
+      '<path d="M21 26h7M36 26h7" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="24.5" cy="30" r="1.9" fill="#222"/><circle cx="39.5" cy="30" r="1.9" fill="#222"/>' +
+      '<path d="M24 39c3 3.4 13 3.4 16 0" fill="none" stroke="#8a4b2a" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M26 42h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>';
+    // monster (me)
+    return head +
+      '<rect width="64" height="64" fill="#e6f7e6"/>' +
+      '<path d="M20 14c-4-6-9-7-11-5 3 1 4 4 4 8zM44 14c4-6 9-7 11-5-3 1-4 4-4 8z" fill="#f2c531" stroke="#a87900"/>' +
+      '<ellipse cx="32" cy="36" rx="21" ry="24" fill="#57b84a"/>' +
+      '<ellipse cx="32" cy="48" rx="12" ry="11" fill="#d8f3c8"/>' +
+      '<ellipse cx="24" cy="30" rx="5" ry="6.4" fill="#fff"/><ellipse cx="40" cy="30" rx="5" ry="6.4" fill="#fff"/>' +
+      '<circle cx="25" cy="31.4" r="2.7" fill="#222"/><circle cx="41" cy="31.4" r="2.7" fill="#222"/>' +
+      '<circle cx="18" cy="40" r="3.4" fill="#ffb7a5"/><circle cx="46" cy="40" r="3.4" fill="#ffb7a5"/>' +
+      '<path d="M22 42c4 4 16 4 20 0" fill="none" stroke="#1d5c1d" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="27" y="43" width="4.6" height="6" rx="1" fill="#fff" stroke="#999"/>' +
+      '<rect x="32.6" y="43" width="4.6" height="6" rx="1" fill="#fff" stroke="#999"/>' +
+      '</svg>';
+  }
+  var FACE_KIND = {
+    ":)": "smile", ":D": "grin", ";)": "wink", ":(": "sad", ":P": "tongue",
+    ":O": "wow", ":|": "flat", ":'(": "cry", ":*": "kiss",
+  };
+  function faceSvg(token) {
+    if (token === "<3") return '<span class="face-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 11 19 15 12 21z" fill="#e03131" stroke="#8f1d1d"/></svg></span>';
+    if (token === "(Y)" || token === "(N)") {
+      var flip = token === "(N)" ? ' transform="rotate(180 12 12)"' : "";
+      return '<span class="face-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g' + flip + '>' +
+        '<path d="M7 21V10l5-7c2 0 3 1.4 2.6 3.4L14 10h6c1.2 0 2 1 1.8 2.2l-1 7C20.6 20.4 19.6 21 18.4 21z" fill="#ffd93b" stroke="#a87900"/>' +
+        '<rect x="2" y="10" width="5" height="11" fill="#3f9be0" stroke="#144a75"/></g></svg></span>';
+    }
+    var kind = FACE_KIND[token] || "smile";
+    var eyes = {
+      smile: '<circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/>',
+      grin: '<path d="M6 10c1-1.6 3-1.6 4 0M14 10c1-1.6 3-1.6 4 0" fill="none" stroke="#333" stroke-width="1.6"/>',
+      wink: '<path d="M6 10h4" stroke="#333" stroke-width="1.8"/><circle cx="16" cy="10" r="1.5"/>',
+      sad: '<circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/>',
+      tongue: '<path d="M6 10c1-1.6 3-1.6 4 0M14 10c1-1.6 3-1.6 4 0" fill="none" stroke="#333" stroke-width="1.6"/>',
+      wow: '<circle cx="8" cy="9.6" r="1.9"/><circle cx="16" cy="9.6" r="1.9"/>',
+      flat: '<circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/>',
+      cry: '<path d="M6 10.6c1-1.8 3-1.8 4 0M14 10.6c1-1.8 3-1.8 4 0" fill="none" stroke="#333" stroke-width="1.6"/>' +
+           '<path d="M7 12c-1 2.4-1 3.6 0 4.6 1-1 1-2.2 0-4.6zM17 12c-1 2.4-1 3.6 0 4.6 1-1 1-2.2 0-4.6z" fill="#4dabf7"/>',
+      kiss: '<path d="M6 10c1-1.6 3-1.6 4 0M14 10c1-1.6 3-1.6 4 0" fill="none" stroke="#333" stroke-width="1.6"/>',
+    }[kind];
+    var mouth = {
+      smile: '<path d="M7 14.6c1.8 2.4 8.2 2.4 10 0" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"/>',
+      grin: '<path d="M6.6 14h10.8c-.6 3.4-2.6 5-5.4 5s-4.8-1.6-5.4-5z" fill="#fff" stroke="#333"/>',
+      wink: '<path d="M7.4 15c2 2 7.6 1.8 9.6-.6" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"/>',
+      sad: '<path d="M7 17.4c1.8-2.4 8.2-2.4 10 0" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"/>',
+      tongue: '<path d="M7 14.4c1.8 2 8.2 2 10 0" fill="none" stroke="#333" stroke-width="1.7"/>' +
+              '<path d="M10 16.4c.4 2.6 3.6 2.6 4 0z" fill="#ff8fab" stroke="#c2255c"/>',
+      wow: '<ellipse cx="12" cy="16.4" rx="2.6" ry="3.2" fill="#7a3b12"/>',
+      flat: '<path d="M7.6 16h8.8" stroke="#333" stroke-width="1.8" stroke-linecap="round"/>',
+      cry: '<path d="M8 18c1.4-2 6.6-2 8 0" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"/>',
+      kiss: '<path d="M12 14.6c-1.6-1.6-4 .4-2 2l2 1.8 2-1.8c2-1.6-.4-3.6-2-2z" fill="#e03131"/>',
+    }[kind];
+    return '<span class="face-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10" fill="#ffd93b" stroke="#c79a00"/>' +
+      '<g fill="#333">' + eyes + "</g>" + mouth + "</svg></span>";
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function renderChatText(text) {
+    var out = escHtml(text);
+    window.MsnCore.EMOTICONS.slice().sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (tok) {
+        out = out.split(escHtml(tok)).join(faceSvg(tok));
+      });
+    return out;
+  }
+  function timeLabel(t) {
+    var d = new Date(t);
+    var h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+    var ap = h >= 12 ? "PM" : "AM";
+    return (h % 12 || 12) + ":" + m + " " + ap;
+  }
+
+  /* ================= MSN Messenger (fake) ================= */
+  var MsnCore = window.MsnCore;
+  var msn = {
+    signedIn: false, myStatus: "online", fontColor: "#000000",
+    chats: {}, groupIndex: 0,
+  };
+  MsnCore.CONTACTS.forEach(function (c) {
+    msn.chats[c.id] = { history: [], lastLine: "", lastNudge: 0, lastWink: 0,
+      unread: 0, lastActivity: 0, idleSent: 0, typingTimer: null };
+  });
+  msn.chats.group = { history: [], lastLine: "", lastNudge: 0, lastWink: 0,
+    unread: 0, lastActivity: 0, idleSent: 0, typingTimer: null };
+  function persistMsn() {
+    try {
+      var hist = {};
+      Object.keys(msn.chats).forEach(function (id) {
+        hist[id] = msn.chats[id].history.slice(-80);
+      });
+      localStorage.setItem("xms.msn", JSON.stringify({
+        hist: hist, myStatus: msn.myStatus, fontColor: msn.fontColor,
+        groupIndex: msn.groupIndex,
+      }));
+    } catch (e) {}
+  }
+  try {
+    var savedMsn = JSON.parse(localStorage.getItem("xms.msn") || "null");
+    if (savedMsn) {
+      msn.myStatus = savedMsn.myStatus || "online";
+      msn.fontColor = savedMsn.fontColor || "#000000";
+      msn.groupIndex = savedMsn.groupIndex || 0;
+      if (savedMsn.hist) Object.keys(savedMsn.hist).forEach(function (id) {
+        if (msn.chats[id] && Array.isArray(savedMsn.hist[id]))
+          msn.chats[id].history = savedMsn.hist[id];
+      });
+    }
+  } catch (e) {}
+
+  $("msn-logo").innerHTML = ICONS.msn;
+  $("msn-me-avatar").innerHTML = avatarSvg("monster");
+  $("msn-my-status").value = msn.myStatus;
+  $("msn-status-sel").value = msn.myStatus;
+  setSound(soundOn);
+
+  function contactRow(c) {
+    var chat = msn.chats[c.id];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "contact";
+    b.setAttribute("role", "listitem");
+    b.dataset.contact = c.id;
+    b.innerHTML =
+      '<span class="avatar">' + avatarSvg(c.id) + "</span>" +
+      '<span class="contact-info"><span class="contact-name">' + escHtml(c.name) + "</span>" +
+      '<span class="contact-sig">' + escHtml(c.signature) + "</span></span>" +
+      (chat.unread ? '<span class="unread">' + chat.unread + "</span>" : "") +
+      '<span class="dot ' + c.status + '" title="' + c.status + '"></span>';
+    b.addEventListener("click", function () { openChat(c.id); });
+    return b;
+  }
+  function renderContacts() {
+    var q = ($("msn-search").value || "").trim().toLowerCase();
+    var box = $("msn-contacts");
+    box.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "msn-group";
+    head.textContent = "Friends (" + MsnCore.CONTACTS.length + ")";
+    box.appendChild(head);
+    var shown = 0;
+    MsnCore.CONTACTS.forEach(function (c) {
+      if (q && (c.name + c.signature).toLowerCase().indexOf(q) < 0) return;
+      box.appendChild(contactRow(c));
+      shown++;
+    });
+    if (!shown) {
+      var none = document.createElement("div");
+      none.className = "msn-group";
+      none.textContent = "No contacts found.";
+      box.appendChild(none);
+    }
+    var gHead = document.createElement("div");
+    gHead.className = "msn-group";
+    gHead.textContent = "Group";
+    box.appendChild(gHead);
+    var g = document.createElement("button");
+    g.type = "button";
+    g.className = "contact";
+    g.dataset.contact = "group";
+    g.innerHTML =
+      '<span class="avatar">' + ICONS.msn + "</span>" +
+      '<span class="contact-info"><span class="contact-name">' +
+      MsnCore.CONTACTS.map(function (c) { return escHtml(c.name); }).join(", ") + "</span>" +
+      '<span class="contact-sig">Group Chat</span></span>' +
+      (msn.chats.group.unread ? '<span class="unread">' + msn.chats.group.unread + "</span>" : "") +
+      '<span class="dot online"></span>';
+    g.addEventListener("click", function () { openChat("group"); });
+    box.appendChild(g);
+    $("msn-list-status").textContent =
+      msn.myStatus.charAt(0).toUpperCase() + msn.myStatus.slice(1) +
+      (dial.state === "connected" ? " · Connected" : " · Offline mode");
+  }
+  $("msn-search").addEventListener("input", renderContacts);
+  $("msn-my-status").addEventListener("change", function () {
+    msn.myStatus = this.value;
+    $("msn-status-sel").value = msn.myStatus;
+    persistMsn(); renderContacts();
+  });
+
+  function msnSignIn() {
+    ensureAudio();
+    msn.myStatus = $("msn-status-sel").value;
+    $("msn-signin").disabled = true;
+    $("msn-connecting").hidden = false;
+    setTimeout(function () {
+      $("msn-connecting").hidden = true;
+      $("msn-signin").disabled = false;
+      msn.signedIn = true;
+      $("msn-login").hidden = true;
+      $("msn-list").hidden = false;
+      $("msn-my-status").value = msn.myStatus;
+      renderContacts();
+      dingSound();
+    }, 950);
+  }
+  function msnSignOut() {
+    msn.signedIn = false;
+    $("msn-list").hidden = true;
+    $("msn-login").hidden = false;
+    Object.keys(msn.chats).forEach(function (id) {
+      if (wins["win-chat-" + id]) closeWin("win-chat-" + id);
+    });
+  }
+  $("msn-signin").addEventListener("click", function () {
+    requireConnection($("msn-noconn"), msnSignIn);
+  });
+  wireConnPrompt($("msn-noconn"), $("msn-dial-go"), $("msn-offline-go"));
+  $("msn-signout-btn").addEventListener("click", msnSignOut);
+  document.querySelectorAll("[data-msn]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var act = b.getAttribute("data-msn");
+      if (act === "signout") msnSignOut();
+      else if (act === "exit") closeWin("win-msn");
+      else if (act === "sound") setSound(!soundOn);
+      else if (act === "group") { if (msn.signedIn) openChat("group"); }
+      else if (act === "about") openSmall("About", "msn",
+        "MSN Messenger\nJust for fun. Not a real service.\nFriends reply with fixed lines.", false);
+    });
+  });
+
+  /* ----- chat windows (built on first open) ----- */
+  var chatEls = {};
+  function chatTitle(id) {
+    if (id === "group") return "Group Chat";
+    return MsnCore.contact(id).name;
+  }
+  function buildChat(id) {
+    var isGroup = id === "group";
+    var c = isGroup ? null : MsnCore.contact(id);
+    var el = document.createElement("section");
+    el.className = "window window-chat";
+    el.id = "win-chat-" + id;
+    el.dataset.title = chatTitle(id);
+    el.dataset.icon = "msn";
+    el.setAttribute("aria-label", chatTitle(id));
+    el.hidden = true;
+    var n = Object.keys(chatEls).length;
+    el.style.left = (250 + n * 44) + "px";
+    el.style.top = (70 + n * 36) + "px";
+    var sideHtml = isGroup
+      ? MsnCore.CONTACTS.map(function (p) {
+          return '<span class="avatar" style="width:64px;height:64px">' + avatarSvg(p.id) + "</span>" +
+            '<span class="side-name">' + escHtml(p.name) + "</span>";
+        }).join("")
+      : '<span class="avatar">' + avatarSvg(id) + "</span>" +
+        '<span class="side-name">' + escHtml(c.name) + "</span>" +
+        '<span class="dot ' + c.status + '"></span>';
+    el.innerHTML =
+      '<div class="titlebar" data-drag>' +
+        '<span class="title-ico">' + ICONS.msn + "</span>" +
+        '<span class="title-text">' + escHtml(chatTitle(id)) + "</span>" +
+        '<span class="title-btns">' +
+          '<button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>' +
+          '<button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>' +
+          '<button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>' +
+        "</span></div>" +
+      '<div class="chat-head">' +
+        '<span class="avatar">' + (isGroup ? ICONS.msn : avatarSvg(id)) + "</span>" +
+        '<span class="chat-head-info"><b>' + escHtml(chatTitle(id)) + "</b>" +
+        '<span class="chat-head-sig">' + (isGroup ? "3 friends" : escHtml(c.signature)) + "</span></span>" +
+        (isGroup ? "" : '<span class="dot ' + c.status + '"></span>') +
+      "</div>" +
+      '<div class="chat-toolbar">' +
+        '<button type="button" class="btn95 chat-tool" data-tool="emot" aria-label="Emoticons">' + faceSvg(":)") + "</button>" +
+        '<button type="button" class="btn95 chat-tool" data-tool="nudge">Nudge</button>' +
+        '<button type="button" class="btn95 chat-tool" data-tool="wink">Wink</button>' +
+        '<button type="button" class="btn95 chat-tool" data-tool="color" aria-label="Font color"><b>A</b></button>' +
+        '<button type="button" class="btn95 chat-tool" data-tool="clear">Clear</button>' +
+      "</div>" +
+      '<div class="chat-body"><div class="chat-msgs" role="log" aria-label="Messages"></div>' +
+      '<div class="chat-side">' + sideHtml + "</div></div>" +
+      '<div class="typing-line" aria-live="polite"></div>' +
+      '<div class="chat-input-row">' +
+        '<textarea class="chat-input" aria-label="Type a message" placeholder="Type a message"></textarea>' +
+        '<button type="button" class="btn95 chat-send">Send</button>' +
+      "</div>" +
+      '<div class="emot-pop" hidden></div><div class="color-pop" hidden></div>';
+    $("desktop").appendChild(el);
+    var refs = {
+      el: el,
+      msgs: el.querySelector(".chat-msgs"),
+      input: el.querySelector(".chat-input"),
+      typing: el.querySelector(".typing-line"),
+      emotPop: el.querySelector(".emot-pop"),
+      colorPop: el.querySelector(".color-pop"),
+    };
+    chatEls[id] = refs;
+    registerWin(el.id, {
+      resizable: true, minW: 340, minH: 380,
+      onOpen: function () {
+        msn.chats[id].unread = 0;
+        msn.chats[id].lastActivity = Date.now();
+        renderContacts();
+        scrollChat(id);
+        if (window.innerWidth > 720) refs.input.focus();
+      },
+    });
+    // emoticon picker
+    MsnCore.EMOTICONS.forEach(function (tok) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.title = tok;
+      b.setAttribute("aria-label", tok);
+      b.innerHTML = faceSvg(tok);
+      b.addEventListener("click", function () {
+        refs.input.value += tok + " ";
+        refs.emotPop.hidden = true;
+        refs.input.focus();
+      });
+      refs.emotPop.appendChild(b);
+    });
+    ["#000000", "#0b4f9e", "#c2255c", "#2b8a3e", "#e8590c", "#7048e8"].forEach(function (col) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.style.background = col;
+      b.setAttribute("aria-label", "Font color " + col);
+      b.addEventListener("click", function () {
+        msn.fontColor = col;
+        refs.colorPop.hidden = true;
+        persistMsn();
+        refs.input.focus();
+      });
+      refs.colorPop.appendChild(b);
+    });
+    el.querySelectorAll("[data-tool]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var tool = b.getAttribute("data-tool");
+        if (tool === "emot" || tool === "color") {
+          var pop = tool === "emot" ? refs.emotPop : refs.colorPop;
+          var other = tool === "emot" ? refs.colorPop : refs.emotPop;
+          other.hidden = true;
+          pop.hidden = !pop.hidden;
+          if (!pop.hidden) {
+            pop.style.left = "10px";
+            pop.style.bottom = "118px";
+          }
+        } else if (tool === "nudge") sendNudge(id);
+        else if (tool === "wink") sendWink(id);
+        else if (tool === "clear") {
+          msn.chats[id].history = [];
+          persistMsn();
+          renderChat(id);
+          appendSys(id, "History cleared.");
+        }
+      });
+    });
+    el.querySelector(".chat-send").addEventListener("click", function () { sendChat(id); });
+    refs.input.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChat(id);
+      }
+    });
+    renderChat(id);
+    return refs;
+  }
+  function scrollChat(id) {
+    var refs = chatEls[id];
+    if (refs) refs.msgs.scrollTop = refs.msgs.scrollHeight;
+  }
+  function msgHtml(m) {
+    if (m.from === "sys") return '<p class="msg sys">' + escHtml(m.text) + "</p>";
+    var who, color;
+    if (m.from === "me") { who = "XiaoMonster"; color = "#0b4f9e"; }
+    else {
+      var c = MsnCore.contact(m.from);
+      who = c ? c.name : m.from;
+      color = c ? c.color : "#333";
+    }
+    var style = m.from === "me" && m.color ? ' style="color:' + m.color + '"' : "";
+    return '<p class="msg ' + (m.from === "me" ? "me" : "them") + '">' +
+      '<span class="who" style="color:' + color + '">' + escHtml(who) + "</span>" +
+      '<span class="when">' + timeLabel(m.t) + "</span>" +
+      '<span class="text"' + style + ">" + renderChatText(m.text) + "</span></p>";
+  }
+  function renderChat(id) {
+    var refs = chatEls[id];
+    if (!refs) return;
+    refs.msgs.innerHTML = msn.chats[id].history.map(msgHtml).join("");
+    scrollChat(id);
+  }
+  function appendMsg(id, m, save) {
+    msn.chats[id].history.push(m);
+    if (msn.chats[id].history.length > 120)
+      msn.chats[id].history = msn.chats[id].history.slice(-120);
+    if (save !== false) persistMsn();
+    var refs = chatEls[id];
+    if (refs) {
+      refs.msgs.insertAdjacentHTML("beforeend", msgHtml(m));
+      scrollChat(id);
+    }
+  }
+  function appendSys(id, text) {
+    appendMsg(id, { from: "sys", text: text, t: Date.now() });
+  }
+  function openChat(id) {
+    if (!chatEls[id]) buildChat(id);
+    openWin("win-chat-" + id);
+  }
+  function setTyping(id, whoName) {
+    var refs = chatEls[id];
+    if (refs) refs.typing.textContent = whoName ? whoName + " is typing..." : "";
+  }
+  function replyDelay(id, text) {
+    var c = MsnCore.contact(id);
+    var base = 850 + Math.min(1900, String(text).length * 42);
+    return base * (c ? c.replyMs : 1) * (0.85 + Math.random() * 0.4);
+  }
+  function deliverReply(id, fromId, text, delay) {
+    var chat = msn.chats[id];
+    var from = MsnCore.contact(fromId);
+    setTyping(id, from ? from.name : "");
+    clearTimeout(chat.typingTimer);
+    chat.typingTimer = setTimeout(function () {
+      setTyping(id, "");
+      appendMsg(id, { from: fromId, text: text, t: Date.now() });
+      chat.lastLine = text;
+      chat.lastActivity = Date.now();
+      var w = wins["win-chat-" + id];
+      if (!w || w.el.hidden || w.el.classList.contains("minimized") || activeId !== "win-chat-" + id) {
+        chat.unread++;
+        renderContacts();
+      }
+      dingSound();
+    }, delay);
+  }
+  function sendChat(id) {
+    var refs = chatEls[id];
+    var text = refs.input.value.trim();
+    if (!text) return;
+    refs.input.value = "";
+    ensureAudio();
+    var chat = msn.chats[id];
+    chat.lastActivity = Date.now();
+    chat.idleSent = 0;
+    appendMsg(id, { from: "me", text: text, t: Date.now(), color: msn.fontColor });
+    if (id === "group") {
+      var script = MsnCore.groupScript(msn.groupIndex++);
+      persistMsn();
+      var at = 700;
+      script.forEach(function (line) {
+        var d = replyDelay(line.from, line.text) * 0.62;
+        (function (line, atMs, dMs) {
+          setTimeout(function () {
+            deliverReply("group", line.from, line.text, dMs);
+          }, atMs);
+        })(line, at, d);
+        at += d + 650;
+      });
+    } else {
+      var r = MsnCore.reply(id, text, chat.lastLine);
+      deliverReply(id, id, r.text, replyDelay(id, r.text));
+    }
+  }
+  function sendNudge(id) {
+    var chat = msn.chats[id];
+    var now = Date.now();
+    if (!MsnCore.canNudge(chat.lastNudge, now)) {
+      appendSys(id, "Wait a bit before nudging again.");
+      return;
+    }
+    chat.lastNudge = now;
+    chat.lastActivity = now;
+    ensureAudio();
+    appendSys(id, "You sent a nudge!");
+    buzzSound();
+    var refs = chatEls[id];
+    refs.el.classList.remove("shaking");
+    void refs.el.offsetWidth;
+    refs.el.classList.add("shaking");
+    setTimeout(function () { refs.el.classList.remove("shaking"); }, 600);
+    if (id === "group") {
+      var who = MsnCore.CONTACTS[Math.floor(Math.random() * 3)];
+      deliverReply(id, who.id, MsnCore.specialLine(who.id, "nudge", chat.lastLine), 900);
+    } else {
+      deliverReply(id, id, MsnCore.specialLine(id, "nudge", chat.lastLine), replyDelay(id, "nudge") * 0.7);
+    }
+  }
+  function sendWink(id) {
+    var chat = msn.chats[id];
+    var now = Date.now();
+    if (!MsnCore.canNudge(chat.lastWink, now)) {
+      appendSys(id, "Wait a bit before winking again.");
+      return;
+    }
+    chat.lastWink = now;
+    chat.lastActivity = now;
+    ensureAudio();
+    appendSys(id, "You sent a wink!");
+    winkSound();
+    var refs = chatEls[id];
+    var ov = document.createElement("div");
+    ov.className = "wink-overlay";
+    ov.innerHTML = faceSvg(";)");
+    refs.msgs.appendChild(ov);
+    setTimeout(function () { ov.remove(); }, 1550);
+    if (id === "group") {
+      var who = MsnCore.CONTACTS[Math.floor(Math.random() * 3)];
+      deliverReply(id, who.id, MsnCore.specialLine(who.id, "wink", chat.lastLine), 1000);
+    } else {
+      deliverReply(id, id, MsnCore.specialLine(id, "wink", chat.lastLine), replyDelay(id, "wink") * 0.7);
+    }
+  }
+  // Idle friends speak up, rarely, only while their chat is open.
+  setInterval(function () {
+    if (!msn.signedIn) return;
+    MsnCore.CONTACTS.forEach(function (c) {
+      var chat = msn.chats[c.id];
+      var w = wins["win-chat-" + c.id];
+      if (!w || w.el.hidden || w.el.classList.contains("minimized")) return;
+      if (!chat.lastActivity || chat.idleSent >= 2) return;
+      if (Date.now() - chat.lastActivity > 150000) {
+        chat.idleSent++;
+        chat.lastActivity = Date.now();
+        deliverReply(c.id, c.id, MsnCore.specialLine(c.id, "idle", chat.lastLine), 1200);
+      }
+    });
+  }, 30000);
+
+  /* ================= Network Neighborhood (fake) ================= */
+  var NetCore = window.NetCore;
+  var net = { path: [], backStack: [], sel: null, view: "large", pendingTxt: null, visited: {} };
+
+  function pcIcon(id) {
+    var mon = function (screen, extra) {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+        '<rect x="10" y="8" width="44" height="36" rx="3" fill="#d8d4c4" stroke="#000"/>' +
+        '<rect x="15" y="13" width="34" height="26" fill="' + screen + '" stroke="#000"/>' +
+        extra +
+        '<rect x="27" y="44" width="10" height="5" fill="#b8b4a4" stroke="#000"/>' +
+        '<rect x="17" y="49" width="30" height="5" rx="2" fill="#d8d4c4" stroke="#000"/>' +
+        '<circle cx="48" cy="41" r="1.8" fill="#2fbf3f"/></svg>';
+    };
+    if (id === "daduhuang") return mon("#fff3bf",
+      '<ellipse cx="32" cy="27" rx="11" ry="9" fill="#f2c531" stroke="#a87900"/>' +
+      '<circle cx="28" cy="24" r="1.8" fill="#333"/><circle cx="36" cy="24" r="1.8" fill="#333"/>' +
+      '<path d="M26 30c3 3 9 3 12 0" fill="none" stroke="#8a4b2a" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M24 19c2-3 14-3 16 0" fill="none" stroke="#333" stroke-width="2.4"/>');
+    if (id === "muzili") return mon("#eaf6ec",
+      '<path d="M32 16v20M32 22l-7-5M32 22l7-5M32 30l-8-4M32 30l8-4" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M20 36h24" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="25" cy="15" r="3.4" fill="#3fae4a"/><circle cx="39" cy="15" r="3.4" fill="#3fae4a"/><circle cx="32" cy="13" r="3.6" fill="#57b84a"/>');
+    return mon("#dff2fb",
+      '<ellipse cx="32" cy="27" rx="8.5" ry="11" fill="#263238"/>' +
+      '<ellipse cx="32" cy="30" rx="5.4" ry="7.6" fill="#fff"/>' +
+      '<circle cx="29" cy="20.5" r="1.5" fill="#fff"/><circle cx="35" cy="20.5" r="1.5" fill="#fff"/>' +
+      '<path d="M29.6 23.4h4.8l-2.4 2.6z" fill="#f2762e"/>' +
+      '<path d="M26 38h5M33 38h5" stroke="#f2762e" stroke-width="2.4" stroke-linecap="round"/>');
+  }
+  function netItemIcon(item) {
+    if (item.type === "pc") return pcIcon(item.id);
+    if (item.type === "folder") return ICONS.folder;
+    if (item.type === "txt") return ICONS.txtfile;
+    if (item.type === "img") return ICONS.imgfile;
+    if (item.type === "locked") return ICONS.lock;
+    return ICONS.folder;
+  }
+  function renderNet() {
+    var items = NetCore.listChildren(net.path);
+    var grid = $("net-grid");
+    grid.className = "net-grid" + (net.view === "small" ? " small" : "");
+    grid.innerHTML = "";
+    items.forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "net-item" + (net.sel === item.id ? " sel" : "");
+      b.dataset.netId = item.id;
+      b.setAttribute("role", "listitem");
+      var sub = "", meta = "";
+      if (!net.path.length) {
+        var pc = NetCore.computer(item.id);
+        sub = pc.signature;
+        meta = pc.status === "away" ? "Away" : "Online";
+      } else if (item.type === "folder") {
+        meta = item.children.length + " object(s)";
+      } else {
+        meta = (item.size || "") + (item.date ? " · " + item.date : "");
+      }
+      b.innerHTML = (!net.path.length ? pcIcon(item.id) : netItemIcon(item)) +
+        '<span class="net-name">' + escHtml(item.name) + "</span>" +
+        (sub ? '<span class="net-sub">' + escHtml(sub) + "</span>" : "") +
+        (meta ? '<span class="net-meta">' + escHtml(meta) + "</span>" : "");
+      b.addEventListener("click", function () {
+        net.sel = item.id;
+        renderNet();
+        if (window.innerWidth <= 720) openNetItem(item);
+      });
+      b.addEventListener("dblclick", function () { openNetItem(item); });
+      b.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        net.sel = item.id;
+        renderNet();
+        showNetCtx(e);
+      });
+      grid.appendChild(b);
+    });
+    $("net-addr").textContent = NetCore.addressText(net.path);
+    var title = net.path.length ? NetCore.addressText(net.path) : "Network Neighborhood";
+    $("net-title").textContent = title;
+    setWinTitle("win-net", title);
+    $("net-count").textContent = items.length + " object(s)";
+    $("net-status").textContent = net.path.length
+      ? NetCore.addressText(net.path)
+      : "Workgroup: XIAOMONSTEER";
+    document.querySelector('[data-ncheck="large"]').textContent = net.view === "large" ? "✓" : "";
+    document.querySelector('[data-ncheck="small"]').textContent = net.view === "small" ? "✓" : "";
+    $("net-back").disabled = !net.backStack.length;
+    $("net-up").disabled = !net.path.length;
+  }
+  function netGo(path, pushBack) {
+    if (pushBack !== false) net.backStack.push(net.path.slice());
+    net.path = path.slice();
+    net.sel = null;
+    renderNet();
+  }
+  function openNetItem(item) {
+    if (!net.path.length) {
+      // a neighbor computer: brief connecting joke, then in
+      var pc = NetCore.computer(item.id);
+      var slow = pc.slow && !net.visited[item.id];
+      net.visited[item.id] = true;
+      var box = $("net-connecting");
+      $("net-connecting-text").textContent = slow
+        ? "Connecting... the cable is in the ice."
+        : "Connecting...";
+      box.hidden = false;
+      $("win-net").classList.add("hourglass");
+      var bar = $("net-progress-bar");
+      bar.style.width = "12%";
+      setTimeout(function () { bar.style.width = "58%"; }, slow ? 500 : 220);
+      setTimeout(function () { bar.style.width = "100%"; }, slow ? 1150 : 480);
+      setTimeout(function () {
+        box.hidden = true;
+        bar.style.width = "0";
+        $("win-net").classList.remove("hourglass");
+        netGo([item.id]);
+      }, slow ? 1500 : 700);
+      return;
+    }
+    if (item.type === "folder") { netGo(net.path.concat(item.id)); return; }
+    if (item.type === "locked") {
+      openSmall("Access Denied", "lock",
+        "Access denied.\nThis file is top secret.\nNice try.", false);
+      buzzSound();
+      return;
+    }
+    if (item.type === "txt") { openSharedTxt(item); return; }
+    if (item.type === "img") { openSharedImg(item); return; }
+  }
+  function selectedNetItem() {
+    var items = NetCore.listChildren(net.path);
+    for (var i = 0; i < items.length; i++) if (items[i].id === net.sel) return items[i];
+    return items[0] || null;
+  }
+  function netProperties() {
+    var item = selectedNetItem();
+    if (!item) return;
+    if (!net.path.length) {
+      var pc = NetCore.computer(item.id);
+      var lines = pc.props.map(function (kv) { return kv[0] + ": " + kv[1]; });
+      openSmall("Properties", "network", lines.join("\n"), false);
+    } else {
+      openSmall("Properties", item.type === "folder" ? "folder" : "txtfile",
+        "Name: " + item.name + "\nType: " + item.type +
+        (item.size ? "\nSize: " + item.size : "") +
+        (item.date ? "\nModified: " + item.date : "") +
+        "\nLocation: " + NetCore.addressText(net.path), false);
+    }
+  }
+  function showNetCtx(e) {
+    var ctx = $("net-ctx");
+    var win = $("win-net").getBoundingClientRect();
+    ctx.hidden = false;
+    ctx.style.left = Math.min(e.clientX - win.left, win.width - 160) + "px";
+    ctx.style.top = Math.min(e.clientY - win.top, win.height - 90) + "px";
+  }
+  $("net-ctx-open").addEventListener("click", function () {
+    $("net-ctx").hidden = true;
+    var item = selectedNetItem();
+    if (item) openNetItem(item);
+  });
+  $("net-ctx-props").addEventListener("click", function () {
+    $("net-ctx").hidden = true;
+    netProperties();
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("#net-ctx")) $("net-ctx").hidden = true;
+  });
+  $("net-back").addEventListener("click", function () {
+    if (!net.backStack.length) return;
+    net.path = net.backStack.pop();
+    net.sel = null;
+    renderNet();
+  });
+  $("net-up").addEventListener("click", function () {
+    if (net.path.length) netGo(NetCore.parentPath(net.path));
+  });
+  function netRefresh() {
+    var grid = $("net-grid");
+    $("net-status").textContent = "Refreshing...";
+    grid.classList.add("refreshing");
+    $("win-net").classList.add("hourglass");
+    setTimeout(function () {
+      grid.classList.remove("refreshing");
+      $("win-net").classList.remove("hourglass");
+      renderNet();
+    }, 450);
+  }
+  $("net-refresh").addEventListener("click", netRefresh);
+  $("net-props").addEventListener("click", netProperties);
+  document.querySelectorAll("[data-net]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var act = b.getAttribute("data-net");
+      if (act === "open") { var it = selectedNetItem(); if (it) openNetItem(it); }
+      else if (act === "props") netProperties();
+      else if (act === "close") closeWin("win-net");
+      else if (act === "large" || act === "small") { net.view = act; renderNet(); }
+      else if (act === "refresh") netRefresh();
+      else if (act === "about") openSmall("About", "network",
+        "Network Neighborhood\nJust for fun. No real network.\nThree neighbors, all friendly.", false);
+    });
+  });
+  $("win-net").addEventListener("keydown", function (e) {
+    if (e.key === "F5") { e.preventDefault(); netRefresh(); }
+    if (e.key === "Enter" && e.target.classList.contains("net-item")) {
+      var it = selectedNetItem();
+      if (it) openNetItem(it);
+    }
+    if (e.key === "Backspace" && !/INPUT|TEXTAREA/.test(e.target.tagName)) {
+      e.preventDefault();
+      $("net-back").click();
+    }
+  });
+
+  /* shared .txt opens as a copy in Notepad */
+  function doOpenSharedTxt(item) {
+    try {
+      localStorage.setItem("xms.note.prev", JSON.stringify({
+        text: noteText.value, filename: note.filename,
+      }));
+    } catch (e) {}
+    note.filename = NC.sanitizeFilename(item.name);
+    noteText.value = item.content;
+    note.baseline = item.content;
+    undoStack = []; redoStack = [];
+    persistNote();
+    syncNoteStatus();
+    $("note-saved").textContent = "Copy from network";
+    openWin("win-note");
+  }
+  function openSharedTxt(item) {
+    if (noteDirty() && noteText.value.trim()) {
+      net.pendingTxt = item;
+      $("net-confirmbar").hidden = false;
+      return;
+    }
+    doOpenSharedTxt(item);
+  }
+  $("net-confirm-go").addEventListener("click", function () {
+    $("net-confirmbar").hidden = true;
+    if (net.pendingTxt) doOpenSharedTxt(net.pendingTxt);
+    net.pendingTxt = null;
+  });
+  $("net-confirm-cancel").addEventListener("click", function () {
+    $("net-confirmbar").hidden = true;
+    net.pendingTxt = null;
+  });
+
+  /* shared pictures open in Paint (drawn on the spot, pixel style) */
+  function drawScene(scene) {
+    var cv = document.createElement("canvas");
+    cv.width = 800; cv.height = 600;
+    var g = cv.getContext("2d");
+    function sky(top, bottom) {
+      var gr = g.createLinearGradient(0, 0, 0, 600);
+      gr.addColorStop(0, top); gr.addColorStop(1, bottom);
+      g.fillStyle = gr; g.fillRect(0, 0, 800, 600);
+    }
+    function sun(x, y, r) {
+      g.fillStyle = "#ffd93b"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      g.strokeStyle = "#e8a812"; g.lineWidth = 5; g.stroke();
+    }
+    function cloud(x, y, s) {
+      g.fillStyle = "#fff";
+      [[0, 0, 46], [42, -12, 36], [84, 0, 42], [42, 10, 40]].forEach(function (p) {
+        g.beginPath(); g.arc(x + p[0] * s, y + p[1] * s, p[2] * s, 0, 7); g.fill();
+      });
+    }
+    if (scene === "burger") {
+      sky("#ffe9c9", "#ffd9a0");
+      g.fillStyle = "#b5651d"; g.fillRect(0, 470, 800, 130);
+      g.fillStyle = "#f2a541";
+      g.beginPath(); g.ellipse(400, 300, 230, 95, 0, Math.PI, 0); g.fill();
+      g.fillStyle = "#fff3d6";
+      [[320, 255], [400, 238], [480, 255], [360, 272], [445, 272]].forEach(function (p) {
+        g.beginPath(); g.ellipse(p[0], p[1], 13, 6, 0.5, 0, 7); g.fill();
+      });
+      g.fillStyle = "#57b84a"; g.fillRect(185, 300, 430, 26);
+      g.fillStyle = "#ffd93b"; g.beginPath();
+      g.moveTo(190, 326); g.lineTo(610, 326); g.lineTo(540, 372); g.lineTo(470, 340);
+      g.lineTo(400, 380); g.lineTo(330, 340); g.lineTo(255, 372); g.closePath(); g.fill();
+      g.fillStyle = "#7a3b12"; g.beginPath(); g.ellipse(400, 392, 218, 42, 0, 0, 7); g.fill();
+      g.fillStyle = "#e03131"; g.fillRect(195, 404, 410, 22);
+      g.fillStyle = "#f2a541"; g.beginPath(); g.ellipse(400, 432, 222, 52, 0, 0, Math.PI); g.fill();
+    } else if (scene === "noodles") {
+      sky("#dff2fb", "#bfe3f5");
+      g.fillStyle = "#8a5a2b"; g.fillRect(0, 470, 800, 130);
+      g.strokeStyle = "#c98a2d"; g.lineWidth = 7; g.lineCap = "round";
+      for (var i = 0; i < 7; i++) {
+        g.beginPath();
+        g.moveTo(300 + i * 32, 150);
+        g.bezierCurveTo(280 + i * 32, 220, 330 + i * 32, 260, 305 + i * 32, 330);
+        g.stroke();
+      }
+      g.strokeStyle = "#7a3b12"; g.lineWidth = 10;
+      g.beginPath(); g.moveTo(520, 90); g.lineTo(430, 300); g.stroke();
+      g.beginPath(); g.moveTo(575, 105); g.lineTo(465, 305); g.stroke();
+      g.fillStyle = "#1463c9";
+      g.beginPath(); g.ellipse(400, 360, 255, 60, 0, 0, Math.PI); g.fill();
+      g.fillRect(145, 300, 510, 62);
+      g.fillStyle = "#fff"; g.beginPath(); g.ellipse(400, 302, 255, 34, 0, 0, 7); g.fill();
+      g.fillStyle = "#f6c453"; g.beginPath(); g.ellipse(400, 302, 225, 26, 0, 0, 7); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(315, 298, 30, 0, 7); g.fill();
+      g.fillStyle = "#f2762e"; g.beginPath(); g.arc(315, 298, 14, 0, 7); g.fill();
+      g.fillStyle = "#57b84a";
+      [[420, 292], [460, 306], [490, 294]].forEach(function (p) {
+        g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.fill();
+      });
+      g.fillStyle = "#0b3d91"; g.fillRect(330, 448, 140, 20);
+    } else if (scene === "cake") {
+      sky("#ffeef4", "#ffd6e4");
+      g.fillStyle = "#c98a5a"; g.fillRect(0, 480, 800, 120);
+      g.fillStyle = "#fff"; g.beginPath(); g.ellipse(400, 488, 280, 30, 0, 0, 7); g.fill();
+      g.fillStyle = "#8a4b2a"; g.fillRect(215, 360, 370, 118);
+      g.fillStyle = "#fff0f5"; g.fillRect(215, 360, 370, 30);
+      g.fillStyle = "#f7a8c4"; g.fillRect(260, 262, 280, 100);
+      g.fillStyle = "#fff0f5"; g.fillRect(260, 262, 280, 26);
+      [300, 400, 500].forEach(function (x) {
+        g.fillStyle = "#4dabf7"; g.fillRect(x - 7, 196, 14, 66);
+        g.fillStyle = "#ffd93b";
+        g.beginPath(); g.ellipse(x, 182, 10, 17, 0, 0, 7); g.fill();
+        g.fillStyle = "#f2762e";
+        g.beginPath(); g.ellipse(x, 188, 5, 9, 0, 0, 7); g.fill();
+      });
+      g.fillStyle = "#e03131";
+      [[270, 352], [340, 352], [410, 352], [480, 352], [545, 352]].forEach(function (p) {
+        g.beginPath(); g.arc(p[0], p[1], 13, 0, 7); g.fill();
+      });
+    } else if (scene === "mountain") {
+      sky("#bfe3ff", "#eaf6ff"); sun(660, 105, 52); cloud(90, 95, 0.9); cloud(430, 70, 0.7);
+      g.fillStyle = "#5a7d9a";
+      g.beginPath(); g.moveTo(40, 520); g.lineTo(320, 170); g.lineTo(560, 520); g.closePath(); g.fill();
+      g.fillStyle = "#7ba3c4";
+      g.beginPath(); g.moveTo(320, 520); g.lineTo(560, 240); g.lineTo(780, 520); g.closePath(); g.fill();
+      g.fillStyle = "#fff";
+      g.beginPath(); g.moveTo(320, 170); g.lineTo(372, 238); g.lineTo(338, 252); g.lineTo(312, 230);
+      g.lineTo(288, 250); g.lineTo(268, 236); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(560, 240); g.lineTo(600, 292); g.lineTo(560, 304); g.lineTo(526, 290);
+      g.closePath(); g.fill();
+      g.fillStyle = "#3fae4a"; g.fillRect(0, 510, 800, 90);
+      g.fillStyle = "#2b8a3e";
+      [90, 160, 640, 715].forEach(function (x) {
+        g.beginPath(); g.moveTo(x, 430); g.lineTo(x + 26, 510); g.lineTo(x - 26, 510); g.closePath(); g.fill();
+        g.fillStyle = "#7a4a21"; g.fillRect(x - 5, 505, 10, 26); g.fillStyle = "#2b8a3e";
+      });
+    } else if (scene === "sea") {
+      sky("#aee2ff", "#e8f8ff"); sun(120, 100, 48); cloud(430, 85, 0.85);
+      g.fillStyle = "#1b7fc4"; g.fillRect(0, 320, 800, 280);
+      g.strokeStyle = "#bfe9ff"; g.lineWidth = 6; g.lineCap = "round";
+      for (var r = 0; r < 4; r++) for (var cx = 0; cx < 6; cx++) {
+        g.beginPath();
+        g.arc(80 + cx * 135 + (r % 2) * 55, 375 + r * 55, 34, Math.PI * 1.08, Math.PI * 1.92);
+        g.stroke();
+      }
+      g.fillStyle = "#8a5a2b";
+      g.beginPath(); g.moveTo(310, 400); g.lineTo(510, 400); g.lineTo(468, 452); g.lineTo(350, 452); g.closePath(); g.fill();
+      g.fillStyle = "#6b421c"; g.fillRect(402, 252, 9, 150);
+      g.fillStyle = "#fff";
+      g.beginPath(); g.moveTo(418, 258); g.lineTo(418, 392); g.lineTo(502, 392); g.closePath(); g.fill();
+      g.fillStyle = "#ffe3ec";
+      g.beginPath(); g.moveTo(396, 278); g.lineTo(396, 392); g.lineTo(326, 392); g.closePath(); g.fill();
+      g.fillStyle = "#e03131";
+      g.beginPath(); g.moveTo(411, 252); g.lineTo(452, 264); g.lineTo(411, 278); g.closePath(); g.fill();
+    } else if (scene === "iceberg") {
+      sky("#cfeafb", "#eef9ff"); sun(680, 95, 44); cloud(110, 80, 0.8);
+      g.fillStyle = "#2b7fb8"; g.fillRect(0, 420, 800, 180);
+      g.strokeStyle = "#cfeeff"; g.lineWidth = 6; g.lineCap = "round";
+      for (var q = 0; q < 5; q++) {
+        g.beginPath(); g.arc(90 + q * 165, 480 + (q % 2) * 55, 40, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+      }
+      g.fillStyle = "#eaf7ff";
+      g.beginPath(); g.moveTo(180, 440); g.lineTo(300, 220); g.lineTo(400, 130); g.lineTo(520, 240);
+      g.lineTo(640, 440); g.closePath(); g.fill();
+      g.fillStyle = "#bfe3f7";
+      g.beginPath(); g.moveTo(400, 130); g.lineTo(520, 240); g.lineTo(640, 440); g.lineTo(430, 440);
+      g.closePath(); g.fill();
+      g.strokeStyle = "#8fc7e8"; g.lineWidth = 5;
+      g.beginPath(); g.moveTo(330, 300); g.lineTo(400, 380); g.lineTo(470, 310); g.stroke();
+    } else { // penguin
+      sky("#dff2fb", "#ffffff");
+      g.fillStyle = "#eaf7ff"; g.fillRect(0, 440, 800, 160);
+      g.fillStyle = "#cfe9f7";
+      g.beginPath(); g.ellipse(400, 470, 330, 42, 0, 0, 7); g.fill();
+      g.fillStyle = "#263238";
+      g.beginPath(); g.ellipse(400, 320, 105, 150, 0, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(292, 330, 30, 84, 0.5, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(508, 330, 30, 84, -0.5, 0, 7); g.fill();
+      g.fillStyle = "#fff";
+      g.beginPath(); g.ellipse(400, 355, 66, 102, 0, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(400, 222, 58, 52, 0, 0, 7); g.fill();
+      g.fillStyle = "#263238";
+      g.beginPath(); g.ellipse(400, 205, 62, 42, 0, Math.PI, 0); g.fill();
+      g.beginPath(); g.arc(378, 224, 8, 0, 7); g.fill();
+      g.beginPath(); g.arc(422, 224, 8, 0, 7); g.fill();
+      g.fillStyle = "#f2762e";
+      g.beginPath(); g.moveTo(382, 240); g.lineTo(418, 240); g.lineTo(400, 262); g.closePath(); g.fill();
+      g.beginPath(); g.ellipse(352, 478, 42, 15, 0, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(448, 478, 42, 15, 0, 0, 7); g.fill();
+      g.fillStyle = "#ffb7a5";
+      g.beginPath(); g.arc(348, 246, 13, 0, 7); g.fill();
+      g.beginPath(); g.arc(452, 246, 13, 0, 7); g.fill();
+    }
+    return cv.toDataURL("image/png");
+  }
+  function openSharedImg(item) {
+    var url = drawScene(item.scene);
+    confirmPaintIfDirty(function () {
+      beginMutation();
+      loadImageIntoArt(url, item.name.replace(/\.[^.]+$/, ""), function () {
+        paint.dirty = true;
+        syncPaintTitle();
+        scheduleAutosave();
+        pMsg("Opened from network");
+      });
+      openWin("win-paint");
+    });
+  }
+  renderNet();
+
+  /* ================= AOL (fake) ================= */
+  var AolCore = window.AolCore;
+  var aol = {
+    signedIn: false, view: "home", mailState: { read: {}, deleted: {}, extra: [] },
+    roomIndex: 0, roomReplyIndex: 0, roomTimer: null, currentMail: null,
+  };
+  try {
+    var savedMail = JSON.parse(localStorage.getItem("xms.aolmail") || "null");
+    if (savedMail) aol.mailState = savedMail;
+  } catch (e) {}
+  function persistMail() {
+    try { localStorage.setItem("xms.aolmail", JSON.stringify(aol.mailState)); } catch (e) {}
+  }
+  $("aol-logo").innerHTML = ICONS.aol;
+  document.querySelector(".aol-steps .aol-logo").innerHTML = ICONS.aol;
+
+  function aolStatus(t) { $("aol-status").textContent = t; }
+  function aolToast(t) {
+    var old = document.querySelector(".aol-toast");
+    if (old) old.remove();
+    var el = document.createElement("div");
+    el.className = "aol-toast";
+    el.textContent = t;
+    $("win-aol").appendChild(el);
+    setTimeout(function () { el.remove(); }, 3200);
+  }
+  function syncMailBadge() {
+    var n = AolCore.unreadCount(aol.mailState);
+    var badge = $("aol-mail-badge");
+    badge.hidden = n === 0;
+    badge.textContent = n;
+  }
+  function renderBuddy() {
+    var box = $("aol-buddy-list");
+    box.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "msn-group";
+    head.textContent = "Friends";
+    box.appendChild(head);
+    MsnCore.CONTACTS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "contact";
+      b.innerHTML =
+        '<span class="avatar">' + avatarSvg(c.id) + "</span>" +
+        '<span class="contact-info"><span class="contact-name">' + escHtml(c.name) + "</span>" +
+        '<span class="contact-sig">' + escHtml(c.signature) + "</span></span>" +
+        '<span class="dot ' + c.status + '"></span>';
+      b.addEventListener("click", function () {
+        if (!msn.signedIn) {
+          // Buddy IM reuses the Messenger chat windows; sign in quietly.
+          msn.signedIn = true;
+          $("msn-login").hidden = true;
+          $("msn-list").hidden = false;
+          renderContacts();
+        }
+        openWin("win-msn");
+        openChat(c.id);
+      });
+      box.appendChild(b);
+    });
+  }
+  function channelById(id) {
+    for (var i = 0; i < AolCore.CHANNELS.length; i++)
+      if (AolCore.CHANNELS[i].id === id) return AolCore.CHANNELS[i];
+    return null;
+  }
+  function stopRoom() {
+    clearInterval(aol.roomTimer);
+    aol.roomTimer = null;
+  }
+  function aolView(name, arg) {
+    aol.view = name;
+    if (name !== "chat") stopRoom();
+    var v = $("aol-view");
+    v.scrollTop = 0;
+    if (name === "home") {
+      var unread = AolCore.unreadCount(aol.mailState);
+      v.innerHTML =
+        '<p class="aol-welcome">Welcome, XiaoMonster95!</p>' +
+        (unread ? '<p class="aol-gotmail">You\'ve got mail! (' + unread + ")</p>"
+                : '<p class="aol-gotmail">No new mail.</p>') +
+        "<h3>Channels</h3>" +
+        '<div class="aol-channels">' +
+        AolCore.CHANNELS.map(function (ch) {
+          return '<button type="button" class="channel" data-channel="' + ch.id + '">' +
+            '<span class="ch-ico" aria-hidden="true">' + ch.icon + "</span>" + ch.name + "</button>";
+        }).join("") +
+        '<button type="button" class="channel" data-channel="chat">' +
+          '<span class="ch-ico" aria-hidden="true">💬</span>Chat Room</button>' +
+        '<button type="button" class="channel" data-channel="mail">' +
+          '<span class="ch-ico" aria-hidden="true">✉️</span>Mail</button>' +
+        "</div>";
+      v.querySelectorAll("[data-channel]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-channel");
+          if (id === "chat" || id === "mail") aolView(id);
+          else aolView("channel", id);
+        });
+      });
+      aolStatus("Welcome!");
+    } else if (name === "channel") {
+      var ch = channelById(arg) || AolCore.CHANNELS[0];
+      v.innerHTML = "<h3>" + ch.icon + " " + ch.name + "</h3>" +
+        ch.stories.map(function (st) {
+          return '<article class="story"><h4>' + escHtml(st.head) + "</h4><p>" +
+            escHtml(st.body) + "</p></article>";
+        }).join("");
+      aolStatus(ch.name);
+    } else if (name === "mail") {
+      var mails = AolCore.visibleMails(aol.mailState);
+      v.innerHTML = "<h3>Mail</h3>" + (mails.length ? "" :
+        '<div class="story"><p>Your mailbox is empty.</p></div>');
+      mails.forEach(function (m) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mail-row" + (m.unread ? " unread" : "");
+        b.innerHTML = '<span class="mail-dot"></span>' +
+          '<span class="mail-from">' + escHtml(m.from) + "</span>" +
+          '<span class="mail-subj">' + escHtml(m.subject) + "</span>";
+        b.addEventListener("click", function () { aolView("read", m.id); });
+        v.appendChild(b);
+      });
+      aolStatus("Mail: " + mails.length + " message(s)");
+    } else if (name === "read") {
+      var mail = AolCore.visibleMails(aol.mailState).filter(function (m) { return m.id === arg; })[0];
+      if (!mail) { aolView("mail"); return; }
+      aol.currentMail = mail;
+      aol.mailState.read[mail.id] = true;
+      persistMail();
+      syncMailBadge();
+      v.innerHTML =
+        '<div class="mail-read"><h4>' + escHtml(mail.subject) + "</h4>" +
+        '<p class="mail-meta">From: ' + escHtml(mail.from) + "</p>" +
+        '<div class="mail-body">' + escHtml(mail.body) + "</div>" +
+        '<div class="mail-actions">' +
+          '<button type="button" class="btn95 btn-sm" id="mail-reply-btn">Reply</button>' +
+          '<button type="button" class="btn95 btn-sm" id="mail-delete-btn">Delete</button>' +
+          '<button type="button" class="btn95 btn-sm" id="mail-back-btn">Back to Mail</button>' +
+        "</div>" +
+        '<div class="reply-box" id="mail-reply-box" hidden>' +
+          '<textarea id="mail-reply-text" aria-label="Reply"></textarea>' +
+          '<div><button type="button" class="btn95 btn-sm" id="mail-send-btn">Send</button></div>' +
+        "</div></div>";
+      $("mail-back-btn").addEventListener("click", function () { aolView("mail"); });
+      $("mail-delete-btn").addEventListener("click", function () {
+        aol.mailState.deleted[mail.id] = true;
+        persistMail();
+        syncMailBadge();
+        aolView("mail");
+        aolStatus("Mail deleted.");
+      });
+      $("mail-reply-btn").addEventListener("click", function () {
+        $("mail-reply-box").hidden = false;
+        $("mail-reply-text").focus();
+      });
+      $("mail-send-btn").addEventListener("click", function () {
+        var text = $("mail-reply-text").value.trim();
+        if (!text) return;
+        $("mail-reply-box").hidden = true;
+        aolToast("Mail sent!");
+        aolStatus("Mail sent.");
+        dingSound();
+        var from = mail.from;
+        setTimeout(function () {
+          var rep = AolCore.replyFor(from);
+          aol.mailState.extra.unshift({
+            id: "r" + Date.now(), from: from, subject: rep.subject,
+            body: rep.body, unread: true,
+          });
+          persistMail();
+          syncMailBadge();
+          mailSound();
+          aolToast("You've got mail!");
+          if (aol.view === "mail") aolView("mail");
+          if (aol.view === "home") aolView("home");
+        }, 7000);
+      });
+      aolStatus("Reading mail");
+    } else if (name === "chat") {
+      v.innerHTML =
+        '<div class="room-wrap"><div class="room-head"><h3>Xiaomonsteer Lobby</h3>' +
+        '<span class="room-people">' +
+        AolCore.ROOM_PEOPLE.map(function (p) { return p.name; }).join(", ") +
+        ", XiaoMonster95</span></div>" +
+        '<div class="room-msgs" id="room-msgs" role="log" aria-label="Chat room"></div>' +
+        '<div class="room-input-row">' +
+          '<input type="text" class="room-input" id="room-input" placeholder="Type here" aria-label="Chat message" autocomplete="off">' +
+          '<button type="button" class="btn95" id="room-send">Send</button>' +
+        "</div></div>";
+      var box = $("room-msgs");
+      function roomAppend(from, text, color) {
+        var p = document.createElement("p");
+        p.className = "room-msg";
+        p.innerHTML = '<b style="color:' + color + '">' + escHtml(from) + "</b>" +
+          renderChatText(text);
+        box.appendChild(p);
+        while (box.children.length > 80) box.firstChild.remove();
+        box.scrollTop = box.scrollHeight;
+      }
+      aol._roomAppend = roomAppend;
+      // seed a few lines so the room feels alive
+      for (var i = 0; i < 4; i++) {
+        var seed = AolCore.roomLine(aol.roomIndex++);
+        roomAppend(seed.from, seed.text, roomColor(seed.from));
+      }
+      stopRoom();
+      aol.roomTimer = setInterval(function () {
+        if (aol.view !== "chat" || !aol.signedIn) return;
+        var w = wins["win-aol"];
+        if (!w || w.el.hidden || w.el.classList.contains("minimized")) return;
+        var line = AolCore.roomLine(aol.roomIndex++);
+        roomAppend(line.from, line.text, roomColor(line.from));
+      }, 5200);
+      function roomSend() {
+        var input = $("room-input");
+        var text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        ensureAudio();
+        roomAppend("XiaoMonster95", text, "#0b3d91");
+        if (Math.random() < 0.75) {
+          setTimeout(function () {
+            if (aol.view !== "chat") return;
+            var rep = AolCore.roomReply(aol.roomReplyIndex++);
+            roomAppend(rep.from, rep.text, roomColor(rep.from));
+            dingSound();
+          }, 1300 + Math.random() * 900);
+        }
+      }
+      $("room-send").addEventListener("click", roomSend);
+      $("room-input").addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") roomSend();
+      });
+      aolStatus("Chat Room: Xiaomonsteer Lobby");
+    } else if (name === "help") {
+      var rows = Object.keys(AolCore.KEYWORDS).sort().map(function (k) {
+        var target = AolCore.KEYWORDS[k];
+        var ext = target.indexOf("ext:") === 0;
+        return "<div><code>" + k + "</code> " +
+          (ext ? '<span class="menu-ext">' + ICONS.ext + "</span> external link" : "") + "</div>";
+      }).join("");
+      v.innerHTML = "<h3>Keywords</h3>" +
+        '<div class="kw-help">Type a keyword and click Go.' + rows + "</div>";
+      aolStatus("Keywords");
+    } else if (name === "notfound") {
+      v.innerHTML = "<h3>Keyword not found</h3>" +
+        '<div class="story"><h4>That keyword is still in 1995.</h4>' +
+        "<p>Try <b>paint</b>, <b>mail</b>, <b>chat</b> or <b>help</b>.</p></div>";
+      aolStatus("Keyword not found");
+    }
+    syncMailBadge();
+  }
+  function roomColor(name) {
+    for (var i = 0; i < AolCore.ROOM_PEOPLE.length; i++)
+      if (AolCore.ROOM_PEOPLE[i].name === name) return AolCore.ROOM_PEOPLE[i].color;
+    return "#333";
+  }
+  function aolKeyword() {
+    var word = $("aol-kw").value;
+    var target = AolCore.routeKeyword(word);
+    if (!target) { aolView("notfound"); return; }
+    if (target.indexOf("ext:") === 0) { window.location.href = target.slice(4); return; }
+    if (target.indexOf("aol-") === 0) { aolView(target.slice(4)); return; }
+    openWin(target);
+    aolStatus("Keyword: " + word.trim().toLowerCase());
+  }
+  $("aol-kw-go").addEventListener("click", aolKeyword);
+  $("aol-kw").addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Enter") aolKeyword();
+  });
+  document.querySelectorAll("[data-aolview]").forEach(function (b) {
+    b.addEventListener("click", function () { aolView(b.getAttribute("data-aolview")); });
+  });
+  $("aol-buddy-btn").addEventListener("click", function () {
+    $("aol-buddy").classList.toggle("open");
+  });
+  $("aol-sound-btn").addEventListener("click", function () { setSound(!soundOn); });
+  function aolSignOn() {
+    ensureAudio();
+    $("aol-signon").hidden = true;
+    $("aol-main").hidden = true;
+    $("aol-steps").hidden = false;
+    var steps = [
+      "Step 1: Initializing modem...",
+      "Step 2: Dialing...",
+      "Step 3: Connecting...",
+      "Step 4: Checking password...",
+      "Step 5: Checking mail...",
+      "Step 6: Loading channels...",
+      "Step 7: Welcome!",
+    ];
+    var i = 0;
+    function step() {
+      $("aol-step-text").textContent = steps[i];
+      $("aol-step-bar").style.width = ((i + 1) / steps.length * 100) + "%";
+      i++;
+      if (i < steps.length) setTimeout(step, 420);
+      else setTimeout(function () {
+        $("aol-steps").hidden = true;
+        $("aol-main").hidden = false;
+        aol.signedIn = true;
+        renderBuddy();
+        aolView("home");
+        mailSound();
+        if (AolCore.unreadCount(aol.mailState)) aolToast("You've got mail!");
+      }, 480);
+    }
+    step();
+  }
+  function aolSignOff() {
+    aol.signedIn = false;
+    stopRoom();
+    $("aol-main").hidden = true;
+    $("aol-steps").hidden = true;
+    $("aol-signon").hidden = false;
+  }
+  $("aol-signon-btn").addEventListener("click", function () {
+    requireConnection($("aol-noconn"), aolSignOn);
+  });
+  wireConnPrompt($("aol-noconn"), $("aol-dial-go"), $("aol-offline-go"));
+  $("aol-signoff-btn").addEventListener("click", aolSignOff);
+  document.querySelectorAll("[data-aol]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var act = b.getAttribute("data-aol");
+      if (act === "signoff") aolSignOff();
+      else if (act === "exit") closeWin("win-aol");
+      else if (act === "about") openSmall("About", "aol",
+        "AOL\nJust for fun. Not a real service.\nWelcome! You've got mail!", false);
+    });
+  });
+  syncMailBadge();
+  setSound(soundOn);
+
+  // test hook for automated checks
+  window.__social = {
+    dialState: function () { return dial.state; },
+    msnSignedIn: function () { return msn.signedIn; },
+    aolSignedIn: function () { return aol.signedIn; },
+    chatHistory: function (id) { return msn.chats[id].history.length; },
+    netPath: function () { return net.path.slice(); },
+  };
+
+
   /* ================= register windows + clock ================= */
   registerWin("win-main", { resizable: true, minW: 360, minH: 300 });
   registerWin("win-calc", {});
@@ -2684,11 +4397,19 @@
       queueRender();
     },
   });
+  registerWin("win-msn", { resizable: true, minW: 300, minH: 420 });
+  registerWin("win-net", { resizable: true, minW: 380, minH: 340 });
+  registerWin("win-dial", {});
+  registerWin("win-aol", { resizable: true, minW: 420, minH: 420 });
   registerWin("win-small", {});
   $("win-calc").setAttribute("data-cascade", "");
   $("win-note").setAttribute("data-cascade", "");
   $("win-mine").setAttribute("data-cascade", "");
   $("win-paint").setAttribute("data-cascade", "");
+  $("win-msn").setAttribute("data-cascade", "");
+  $("win-net").setAttribute("data-cascade", "");
+  $("win-dial").setAttribute("data-cascade", "");
+  $("win-aol").setAttribute("data-cascade", "");
   activeId = "win-main";
   wins["win-main"].el.style.zIndex = ++zTop;
   syncWM();
