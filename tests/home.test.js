@@ -9,6 +9,10 @@ const Calc = require(path.join(root, "js/calc.js"));
 const NC = require(path.join(root, "js/notepad-core.js"));
 const Mines = require(path.join(root, "js/mines.js"));
 const Paint = require(path.join(root, "js/paint-core.js"));
+const Msn = require(path.join(root, "js/msn-core.js"));
+const Net = require(path.join(root, "js/net-core.js"));
+const Dial = require(path.join(root, "js/dial-core.js"));
+const Aol = require(path.join(root, "js/aol-core.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "css/style.css"), "utf8");
 const appJs = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
@@ -40,21 +44,24 @@ test("preview images exist and are light", () => {
 test("win95 shell + built-in apps present", () => {
   for (const id of ["desktop", "icons", "win-main", "win-calc", "win-note", "win-mine",
     "grid", "startmenu", "start-btn", "task-btns", "clock", "win-paint", "paint-canvas",
-    "calc-expr", "calc-result", "note-text", "mine-board", "mine-face"]) {
+    "calc-expr", "calc-result", "note-text", "mine-board", "mine-face",
+    "win-msn", "win-net", "win-dial", "win-aol", "tray-conn",
+    "msn-signin", "msn-contacts", "net-grid", "dial-connect", "aol-signon-btn"]) {
     assert.ok(html.includes('id="' + id + '"'), "#" + id);
   }
   assert.ok(css.includes("#008080"), "teal desktop");
   assert.ok(css.includes("#c0c0c0"), "gray face");
   assert.ok(css.includes("#000080"), "navy titlebar");
-  for (const label of ["My Computer", "Recycle Bin", "Calculator", "Notepad", "Minesweeper", "Paint"]) {
+  for (const label of ["My Computer", "Recycle Bin", "Calculator", "Notepad", "Minesweeper", "Paint", "MSN Messenger", "Network Neighborhood", "Dial-Up Networking", "AOL"]) {
     assert.ok(appJs.includes(label) || html.includes(label), label);
   }
-  for (const icon of ["calculator", "notepad", "mine", "paint"]) {
+  for (const icon of ["calculator", "notepad", "mine", "paint", "msn", "network", "dialup", "aol", "ext"]) {
     assert.ok(appJs.includes(icon + ":"), "icon " + icon);
   }
   // built-ins open as windows, never as new pages
   assert.ok(!html.includes('href="/calculator') && !html.includes('href="/notepad') &&
-    !html.includes('href="/minesweeper') && !html.includes('href="/paint'));
+    !html.includes('href="/minesweeper') && !html.includes('href="/paint') &&
+    !html.includes('href="/msn') && !html.includes('href="/aol'));
 });
 
 test("visible text: simple English, no scammy words", () => {
@@ -75,7 +82,8 @@ test("visible text: simple English, no scammy words", () => {
 test("favicon and assets referenced, relative paths", () => {
   assert.ok(fs.existsSync(path.join(root, "favicon.svg")));
   for (const ref of ["favicon.svg", "css/style.css", "js/apps.js", "js/calc.js",
-    "js/notepad-core.js", "js/mines.js", "js/paint-core.js", "js/app.js"]) {
+    "js/notepad-core.js", "js/mines.js", "js/paint-core.js", "js/msn-core.js",
+    "js/net-core.js", "js/dial-core.js", "js/aol-core.js", "js/app.js"]) {
     assert.ok(html.includes(ref), ref);
     assert.ok(fs.existsSync(path.join(root, ref)), ref + " exists");
   }
@@ -295,4 +303,191 @@ test("paint: recent colors + stroke smoothing + widths", () => {
   assert.ok(Paint.strokeWidth(10, "touch", 0.5, 4000) < Paint.strokeWidth(10, "touch", 0.5, 0));
   assert.equal(Paint.strokeWidth(10, "mouse", 0.5, 9999), 10);
   assert.ok(Paint.strokeWidth(1, "pen", 0, 0) >= 0.6);
+});
+
+/* ---------- external-link badges ---------- */
+test("external: sub-sites flagged, built-ins not", () => {
+  for (const app of apps) assert.equal(app.external, true, app.name);
+  assert.ok(appJs.includes("ext-badge"), "badge rendered");
+  assert.ok(appJs.includes("(external link)"), "aria label");
+  // built-in entries never pass external=true
+  for (const win of ["win-calc", "win-note", "win-mine", "win-paint",
+    "win-msn", "win-net", "win-dial", "win-aol"]) {
+    assert.ok(!new RegExp('dicon\\("[^"]+", "[^"]+", null, function \\(\\) \\{ openWin\\("' + win + '"\\); \\}, true').test(appJs), win);
+  }
+});
+
+/* ---------- MSN fixed lines ---------- */
+test("msn: three contacts with signatures and status", () => {
+  assert.deepEqual(Msn.CONTACTS.map((c) => c.name), ["小白女郎", "小花女郎", "小强帅哥"]);
+  assert.equal(Msn.contact("xiaoqiang").status, "busy");
+  assert.ok(Msn.contact("xiaoqiang").replyMs > 1, "busy replies slower");
+  for (const c of Msn.CONTACTS) {
+    assert.ok(c.signature.length > 3, c.id + " signature");
+    assert.ok(Msn.LINES[c.id].fallback.length >= 10, c.id + " fallback >= 10");
+    assert.ok(Msn.LINES[c.id].greeting.length >= 2, c.id + " greeting");
+  }
+});
+
+test("msn: keyword topics hit, names beat the rest", () => {
+  assert.equal(Msn.matchTopic("你好呀"), "hello");
+  assert.equal(Msn.matchTopic("在吗"), "hello");
+  assert.equal(Msn.matchTopic("吃饭了吗"), "food");
+  assert.equal(Msn.matchTopic("好累啊"), "tired");
+  assert.equal(Msn.matchTopic("哈哈哈"), "laugh");
+  assert.equal(Msn.matchTopic("拜拜"), "bye");
+  assert.equal(Msn.matchTopic("今天天气不错"), "weather");
+  assert.equal(Msn.matchTopic("小花呢"), "name_xiaohua");
+  assert.equal(Msn.matchTopic("你喜欢小强吗"), "name_xiaoqiang");
+  assert.equal(Msn.matchTopic("随便聊聊"), "fallback");
+  // asking xiaohua about xiaoqiang gets her coy lines
+  const r = Msn.reply("xiaohua", "小强最近怎么样", "", () => 0);
+  assert.equal(r.topic, "name_xiaoqiang");
+  assert.ok(Msn.LINES.xiaohua.name_xiaoqiang.includes(r.text));
+});
+
+test("msn: fallback never repeats back to back", () => {
+  for (const c of Msn.CONTACTS) {
+    let last = "";
+    for (let i = 0; i < 60; i++) {
+      const r = Msn.reply(c.id, "嗯嗯嗯", last, () => 0.42);
+      assert.notEqual(r.text, last, c.id + " repeat");
+      last = r.text;
+    }
+  }
+});
+
+test("msn: nudge cooldown + group scripts", () => {
+  assert.equal(Msn.canNudge(0, 1000), true);
+  assert.equal(Msn.canNudge(1000, 1000 + Msn.NUDGE_COOLDOWN_MS - 1), false);
+  assert.equal(Msn.canNudge(1000, 1000 + Msn.NUDGE_COOLDOWN_MS), true);
+  for (let i = 0; i < Msn.GROUP_SCRIPTS.length; i++) {
+    const script = Msn.groupScript(i);
+    assert.equal(script.length, 3);
+    assert.deepEqual(script.map((l) => l.from).sort(),
+      ["xiaobai", "xiaohua", "xiaoqiang"]);
+  }
+  assert.deepEqual(Msn.groupScript(Msn.GROUP_SCRIPTS.length), Msn.groupScript(0));
+});
+
+/* ---------- Network Neighborhood ---------- */
+test("net: three neighbors, exact names", () => {
+  assert.deepEqual(Net.COMPUTERS.map((c) => c.name), ["大肚黄", "木子李", "小企鹅"]);
+  assert.equal(Net.listChildren([]).length, 3);
+  assert.equal(Net.addressText([]), "Entire Network");
+  assert.equal(Net.addressText(["daduhuang"]), "\\\\大肚黄");
+});
+
+test("net: paths resolve, folders nest, bad paths null", () => {
+  const pics = Net.findNode(["daduhuang", "foodpics"]);
+  assert.equal(pics.type, "folder");
+  assert.equal(pics.children.length, 3);
+  assert.equal(Net.addressText(["daduhuang", "foodpics"]), "\\\\大肚黄\\好吃的照片");
+  assert.deepEqual(Net.parentPath(["daduhuang", "foodpics"]), ["daduhuang"]);
+  assert.deepEqual(Net.parentPath(["daduhuang"]), []);
+  assert.equal(Net.findNode(["nope"]), null);
+  assert.equal(Net.findNode(["daduhuang", "nope"]), null);
+  // every computer has a txt, a folder, and content
+  for (const pc of Net.COMPUTERS) {
+    const types = pc.children.map((c) => c.type);
+    assert.ok(types.includes("txt"), pc.id + " txt");
+    assert.ok(types.includes("folder"), pc.id + " folder");
+    for (const f of pc.children) {
+      if (f.type === "txt") assert.ok(f.content.length > 20, f.name);
+    }
+  }
+  const locked = Net.findNode(["daduhuang"]).children.find((c) => c.type === "locked");
+  assert.ok(locked && locked.name.includes("绝密"), "locked diet plan");
+});
+
+/* ---------- Dial-Up state machine ---------- */
+test("dial: connect flow, cancel, disconnect", () => {
+  let s = "idle";
+  s = Dial.transition(s, "connect"); assert.equal(s, "dialing");
+  s = Dial.transition(s, "next"); assert.equal(s, "verifying");
+  s = Dial.transition(s, "next"); assert.equal(s, "logging");
+  s = Dial.transition(s, "next"); assert.equal(s, "connected");
+  s = Dial.transition(s, "disconnect"); assert.equal(s, "idle");
+  // cancel from any connecting state
+  for (const from of ["dialing", "verifying", "logging"]) {
+    assert.equal(Dial.transition(from, "cancel"), "idle");
+    assert.equal(Dial.transition(from, "fail"), "idle");
+    assert.equal(Dial.isConnecting(from), true);
+  }
+  assert.equal(Dial.isConnecting("connected"), false);
+  // nonsense events keep state
+  assert.equal(Dial.transition("idle", "next"), "idle");
+  assert.equal(Dial.transition("connected", "connect"), "connected");
+});
+
+test("dial: speeds, labels, duration, DTMF", () => {
+  assert.equal(Dial.pickSpeed(() => 0), 14400);
+  assert.equal(Dial.pickSpeed(() => 0.999), 56000);
+  assert.equal(Dial.speedLabel(56000), "56,000 bps");
+  assert.equal(Dial.speedLabel(33600), "33,600 bps");
+  assert.match(Dial.speedNote(14400), /14\.4k/);
+  assert.equal(Dial.formatDuration(0), "0:00:00");
+  assert.equal(Dial.formatDuration(3725), "1:02:05");
+  assert.equal(Dial.formatBytes(1234567), "1,234,567");
+  assert.deepEqual(Dial.dtmfTones("555-1995").length, 7);
+  assert.deepEqual(Dial.dtmfTones("5")[0], [770, 1336]);
+});
+
+/* ---------- AOL keywords / mail / room ---------- */
+test("aol: keyword routing", () => {
+  assert.equal(Aol.routeKeyword("paint"), "win-paint");
+  assert.equal(Aol.routeKeyword(" Paint "), "win-paint");
+  assert.equal(Aol.routeKeyword("minesweeper"), "win-mine");
+  assert.equal(Aol.routeKeyword("mail"), "aol-mail");
+  assert.equal(Aol.routeKeyword("help"), "aol-help");
+  assert.equal(Aol.routeKeyword("tetris"), "ext:/tetris/");
+  assert.equal(Aol.routeKeyword("whatever"), null);
+  assert.equal(Aol.routeKeyword(""), null);
+});
+
+test("aol: mail state read/delete/extra + replies", () => {
+  const fresh = { read: {}, deleted: {}, extra: [] };
+  assert.equal(Aol.visibleMails(fresh).length, 4);
+  assert.equal(Aol.unreadCount(fresh), 3);
+  const read = { read: { m1: true }, deleted: {}, extra: [] };
+  assert.equal(Aol.unreadCount(read), 2);
+  const del = { read: {}, deleted: { m1: true }, extra: [] };
+  assert.equal(Aol.visibleMails(del).length, 3);
+  const extra = { read: {}, deleted: {}, extra: [
+    { id: "r1", from: "大肚黄", subject: "Re", body: "x", unread: true }] };
+  assert.equal(Aol.visibleMails(extra)[0].id, "r1");
+  assert.equal(Aol.unreadCount(extra), 4);
+  for (const m of Aol.MAILS) {
+    const rep = Aol.replyFor(m.from);
+    assert.ok(rep.body.length > 10, m.from + " reply");
+  }
+});
+
+test("aol: channels + chat room rotation", () => {
+  assert.ok(Aol.CHANNELS.length >= 5);
+  for (const ch of Aol.CHANNELS) {
+    assert.ok(ch.stories.length >= 2, ch.id);
+    for (const st of ch.stories) assert.ok(st.head.length > 10, ch.id);
+  }
+  assert.equal(Aol.roomLine(0).from, Aol.ROOM_LINES[0].from);
+  assert.deepEqual(Aol.roomLine(Aol.ROOM_LINES.length), Aol.roomLine(0));
+  assert.ok(Aol.roomReply(0).text.length > 0);
+});
+
+/* ---------- language rule: UI English, people content Chinese ---------- */
+test("language: no Chinese in HTML UI or app.js UI strings", () => {
+  assert.ok(!/[一-鿿]/.test(html), "html has no Chinese");
+  // app.js: Chinese may only appear inside comments, never in strings.
+  const noComments = appJs
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/^\s*\/\/.*$/gm, " ");
+  assert.ok(!/[一-鿿]/.test(noComments), "app.js strings are English");
+  // core modules hold the people content
+  for (const f of ["js/msn-core.js", "js/net-core.js", "js/aol-core.js"]) {
+    const src = fs.readFileSync(path.join(root, f), "utf8");
+    assert.ok(/[一-鿿]/.test(src), f + " holds Chinese content");
+  }
+  const dialSrc = fs.readFileSync(path.join(root, "js/dial-core.js"), "utf8");
+  assert.ok(!/[一-鿿]/.test(dialSrc.replace(/\/\*[\s\S]*?\*\//g, " ")),
+    "dial core has no Chinese");
 });
