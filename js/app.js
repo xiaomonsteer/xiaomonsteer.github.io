@@ -359,7 +359,7 @@
     a.title = app.name + (app.external ? " (external link)" : "");
     a.innerHTML =
       (app.external ? '<span class="ext-badge" aria-hidden="true">' + ICONS.ext + "</span>" : "") +
-      '<span class="frame"><img src="' + app.img + '" alt="" width="1200" height="900"' +
+      '<span class="frame"><img src="' + app.img + '" alt="" width="720" height="540"' +
       (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + "></span>" +
       '<span class="row">' + (ICONS[app.icon] || "") +
       '<span class="name">' + app.name + '</span>' +
@@ -2911,6 +2911,7 @@
   }
   function dialFinish() {
     dialClearTimers();
+    dialStopAudio();
     stopSounds();
     dialSetState("connected");
     dial.speed = DialCore.pickSpeed();
@@ -2937,6 +2938,52 @@
     var cb = dial.pending;
     dial.pending = null;
     if (cb) setTimeout(cb, 350);
+  }
+  function dialStopAudio() {
+    var a = $("dial-audio");
+    if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+    if (dial.audioTimer) { clearInterval(dial.audioTimer); dial.audioTimer = null; }
+  }
+  // Real modem recording (audio/modem.mp3, public domain — see CREDITS.md),
+  // lazy-loaded on Connect. Phase marks match the edited recording:
+  // dial tone + DTMF, answer chirps, handshake screech + training.
+  function dialRunRecording() {
+    var a = $("dial-audio");
+    if (!a) return false;
+    if (!a.getAttribute("src")) a.src = "audio/modem.mp3";
+    a.muted = dial.muted;
+    var started = false, fellBack = false;
+    function fallback() {
+      if (fellBack || started) return;
+      fellBack = true;
+      dialStopAudio();
+      if (DialCore.isConnecting(dial.state)) dialRunPhases();
+    }
+    a.onended = function () {
+      dialStopAudio();
+      if (DialCore.isConnecting(dial.state)) dialFinish();
+    };
+    a.onerror = fallback;
+    dialSetState("dialing");
+    dialProgress(6);
+    var p;
+    try { p = a.play(); } catch (e) { fallback(); return true; }
+    if (p && p.catch) p.catch(fallback);
+    dial.audioTimer = setInterval(function () {
+      if (!DialCore.isConnecting(dial.state)) { dialStopAudio(); return; }
+      if (a.currentTime > 0.05) started = true;
+      var t = a.currentTime, dur = a.duration || 14.1;
+      dialSetState(t < 3.3 ? "dialing" : t < 6.2 ? "verifying" : "logging");
+      dialProgress(Math.min(98, 6 + 92 * t / dur));
+    }, 200);
+    dial.timers.push(setTimeout(function () {
+      if (!started) fallback();
+    }, 3500));
+    // safety net if 'ended' never fires
+    dial.timers.push(setTimeout(function () {
+      if (DialCore.isConnecting(dial.state)) { dialStopAudio(); dialFinish(); }
+    }, 20000));
+    return true;
   }
   function dialRunPhases() {
     var phases = [
@@ -2976,10 +3023,12 @@
     dial.state = DialCore.transition(dial.state, "connect");
     dialShow("progress");
     dialProgress(6);
-    dialRunPhases();
+    if (soundOn && !dial.muted) dialRunRecording();
+    else dialRunPhases();
   }
   function dialCancel(mom) {
     dialClearTimers();
+    dialStopAudio();
     stopSounds();
     dial.state = DialCore.transition(dial.state, mom ? "fail" : "cancel");
     if (dial.state !== "idle") dial.state = "idle";
@@ -3008,6 +3057,8 @@
   $("dial-mute").addEventListener("click", function () {
     dial.muted = !dial.muted;
     this.textContent = dial.muted ? "Unmute" : "Mute";
+    var a = $("dial-audio");
+    if (a) a.muted = dial.muted;
     if (dial.muted) stopSounds();
   });
   $("dial-disconnect").addEventListener("click", dialDisconnect);
@@ -3029,7 +3080,7 @@
           "Mom is not on the phone right now.\nStart connecting, then try again.", false);
       } else if (act === "about") {
         openSmall("About", "dialup",
-          "Dial-Up Networking\nJust for fun. No real dialing.", false);
+          "Dial-Up Networking\nJust for fun. No real dialing.\nModem sound: William Termini, public domain.", false);
       }
     });
   });
@@ -4426,4 +4477,12 @@
   }
   tick();
   setInterval(tick, 10000);
+
+  // Offline cache (built site only; the build stamps <meta name="build">).
+  if ("serviceWorker" in navigator &&
+      document.querySelector('meta[name="build"]')) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 })();
