@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xiaomonsteer</title>
-<meta name="description" content="xiaomonsteer — Xiaobai, Countdown, Tetris, Calculator, Notepad, Minesweeper.">
+<meta name="description" content="xiaomonsteer — Xiaobai, Countdown, Tetris, Calculator, Notepad, Minesweeper, Paint.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -287,6 +287,179 @@
     </div>
   </section>
 
+
+  <!-- Paint -->
+  <section class="window window-paint" id="win-paint" data-title="Paint" data-icon="paint" aria-label="Paint" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="paint" aria-hidden="true"></span>
+      <span class="title-text" id="paint-title">Untitled - Paint</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-wm="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-wm="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-wm="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ile</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-paint="new">New<span class="shortcut">Ctrl+N</span></button>
+          <button type="button" role="menuitem" data-paint="open">Open...<span class="shortcut">Ctrl+O</span></button>
+          <button type="button" role="menuitem" data-paint="save">Save PNG<span class="shortcut">Ctrl+S</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-paint="gallery-save">Save to My Pictures</button>
+          <button type="button" role="menuitem" data-paint="gallery">My Pictures...</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-paint="wp-stretch">Wallpaper: Stretch</button>
+          <button type="button" role="menuitem" data-paint="wp-tile">Wallpaper: Tile</button>
+          <button type="button" role="menuitem" data-paint="wp-center">Wallpaper: Center</button>
+          <button type="button" role="menuitem" data-paint="wp-none">Wallpaper: None</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>E</u>dit</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-paint="undo">Undo<span class="shortcut">Ctrl+Z</span></button>
+          <button type="button" role="menuitem" data-paint="redo">Redo<span class="shortcut">Ctrl+Y</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-paint="copy">Copy<span class="shortcut">Ctrl+C</span></button>
+          <button type="button" role="menuitem" data-paint="paste">Paste<span class="shortcut">Ctrl+V</span></button>
+          <button type="button" role="menuitem" data-paint="clear">Clear All</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>V</u>iew</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-paint="view-tools"><span class="check" data-pcheck="tools"></span>Tool Box</button>
+          <button type="button" role="menuitem" data-paint="view-colors"><span class="check" data-pcheck="colors"></span>Color Box</button>
+          <button type="button" role="menuitem" data-paint="view-status"><span class="check" data-pcheck="status"></span>Status Bar</button>
+          <button type="button" role="menuitem" data-paint="view-grid"><span class="check" data-pcheck="grid"></span>Grid</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-paint="zoom-in">Zoom In</button>
+          <button type="button" role="menuitem" data-paint="zoom-out">Zoom Out</button>
+          <button type="button" role="menuitem" data-paint="zoom-fit">Fit</button>
+          <button type="button" role="menuitem" data-paint="zoom-100">100%</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>I</u>mage</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-paint="flip-h">Flip Horizontal</button>
+          <button type="button" role="menuitem" data-paint="flip-v">Flip Vertical</button>
+          <button type="button" role="menuitem" data-paint="invert">Invert Colors</button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-paint="canvas-size">Canvas Size...</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>O</u>ptions</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-paint="pen-mode"><span class="check" data-pcheck="pen"></span>Pen Draws, Finger Pans</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-paint="about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="note-bar" id="paint-sizebar" hidden>
+      <label>Size
+        <select id="paint-preset">
+          <option value="800x600">800 × 600</option>
+          <option value="640x480">640 × 480</option>
+          <option value="1024x768">1024 × 768</option>
+          <option value="600x600">600 × 600</option>
+          <option value="480x800">480 × 800</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <label>Width <input type="number" id="paint-w" min="16" max="2048" value="800"></label>
+      <label>Height <input type="number" id="paint-h" min="16" max="2048" value="600"></label>
+      <button type="button" class="btn95 btn-sm" id="paint-size-go">OK</button>
+      <button type="button" class="btn95 btn-sm" id="paint-size-cancel">Cancel</button>
+    </div>
+    <div class="note-bar" id="paint-namebar" hidden>
+      <label>Name <input type="text" id="paint-name" autocomplete="off"></label>
+      <button type="button" class="btn95 btn-sm" id="paint-name-go">Save</button>
+      <button type="button" class="btn95 btn-sm" id="paint-name-cancel">Cancel</button>
+      <span class="note-msg" id="paint-name-msg" aria-live="polite"></span>
+    </div>
+    <div class="paint-body">
+      <div class="paint-main">
+        <div class="paint-tools" id="paint-tools" role="toolbar" aria-label="Tools"></div>
+        <div class="paint-view" id="paint-view">
+          <canvas id="paint-canvas" aria-label="Paint canvas"></canvas>
+          <input type="text" id="paint-textin" aria-label="Text" autocomplete="off" hidden>
+          <div class="paint-gallery" id="paint-gallery" hidden>
+            <div class="gallery-head"><b>My Pictures</b>
+              <button type="button" class="tbtn" id="gallery-close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+            <div class="gallery-foot">
+              <span id="gallery-msg" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="paint-opts">
+        <span class="opt-group" aria-label="Brush size">
+          <span class="size-dot" id="paint-size-dot" aria-hidden="true"></span>
+          <input type="range" id="paint-size" min="1" max="64" value="8" aria-label="Brush size">
+          <span id="paint-size-val">8</span>
+        </span>
+        <span class="opt-group" id="paint-shape-opts" hidden>
+          <button type="button" class="btn95 btn-sm seg on" data-shapefill="outline">Outline</button>
+          <button type="button" class="btn95 btn-sm seg" data-shapefill="fill">Fill</button>
+        </span>
+        <span class="opt-group" id="paint-sel-opts" hidden>
+          <button type="button" class="btn95 btn-sm" id="sel-copy">Copy</button>
+          <button type="button" class="btn95 btn-sm" id="sel-delete">Delete</button>
+          <button type="button" class="btn95 btn-sm" id="sel-done">Done</button>
+        </span>
+        <span class="opt-spacer"></span>
+        <button type="button" class="btn95 btn-sm opt-btn" id="paint-undo" aria-label="Undo">↩ Undo</button>
+        <button type="button" class="btn95 btn-sm opt-btn" id="paint-redo" aria-label="Redo">↪ Redo</button>
+        <span class="opt-group zoom-group">
+          <button type="button" class="btn95 btn-sm opt-btn" id="paint-zout" aria-label="Zoom out">−</button>
+          <span id="paint-zoom">100%</span>
+          <button type="button" class="btn95 btn-sm opt-btn" id="paint-zin" aria-label="Zoom in">+</button>
+          <button type="button" class="btn95 btn-sm opt-btn" id="paint-zfit">Fit</button>
+        </span>
+      </div>
+      <div class="paint-colors" id="paint-colors">
+        <button type="button" class="fg-bg" id="paint-fgbg" aria-label="Swap colors" title="Swap">
+          <span class="sw-bg" id="paint-bg-sw"></span>
+          <span class="sw-fg" id="paint-fg-sw"></span>
+        </button>
+        <div class="color-grid" id="paint-color-grid" role="group" aria-label="Colors"></div>
+        <div class="color-side">
+          <div class="recent-row" id="paint-recent" aria-label="Recent colors"></div>
+          <button type="button" class="btn95 btn-sm" id="paint-custom-btn">Custom…</button>
+          <span class="hex-label" id="paint-hex">#000000</span>
+        </div>
+        <input type="color" id="paint-custom" value="#000000" aria-label="Custom color" tabindex="-1">
+      </div>
+    </div>
+    <div class="statusbar" id="paint-status">
+      <span class="status-cell" id="paint-pos">0, 0</span>
+      <span class="status-cell grow" id="paint-msg">Ready</span>
+      <span class="status-cell" id="paint-dims">800 × 600</span>
+    </div>
+    <div class="note-confirm" id="paint-confirm" hidden>
+      <div class="confirm-box" role="alertdialog" aria-label="Paint">
+        <p>Save changes?</p>
+        <div class="confirm-btns">
+          <button type="button" class="btn95 btn-sm" id="paint-confirm-save">Save</button>
+          <button type="button" class="btn95 btn-sm" id="paint-confirm-no">Don't Save</button>
+          <button type="button" class="btn95 btn-sm" id="paint-confirm-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="paint-file" accept="image/*" hidden>
+  </section>
+
   <!-- Small window: About / Recycle Bin -->
   <section class="window window-small" id="win-small" data-title="About" data-icon="computer" aria-label="About" hidden>
     <div class="titlebar" data-drag>
@@ -328,6 +501,7 @@
 <script src="js/calc.js"></script>
 <script src="js/notepad-core.js"></script>
 <script src="js/mines.js"></script>
+<script src="js/paint-core.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
