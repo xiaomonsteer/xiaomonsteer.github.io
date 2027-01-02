@@ -9,29 +9,97 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top">
-  <a class="mark" href="/" aria-label="xiaomonsteer">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M20 18 L32 32 L44 18 L50 18 L38 32 L50 46 L44 46 L32 32 L20 46 L14 46 L26 32 L14 18 Z" class="x"/><circle cx="50" cy="14" r="4" class="dot"/></svg>
-  </a>
-  <a class="gh" href="https://github.com/xiaomonsteer">GitHub&nbsp;↗</a>
-</header>
+<div class="desktop" id="desktop">
+  <!-- Desktop icons (filled by js/app.js from js/apps.js) -->
+  <nav class="icons" id="icons" aria-label="Desktop"></nav>
 
-<main>
-  <h1>xiaomonsteer</h1>
-  <div class="rule" aria-hidden="true"></div>
-  <nav class="grid" id="grid" aria-label="Apps"></nav>
-  <noscript>
-    <nav class="grid">
-      <a class="card" href="/xiaobai/"><span class="name">Xiaobai</span></a>
-      <a class="card" href="/countdown/"><span class="name">Countdown</span></a>
-      <a class="card" href="/tetris/"><span class="name">Tetris</span></a>
-    </nav>
-  </noscript>
-</main>
+  <!-- Main window -->
+  <section class="window" id="win-main" aria-label="xiaomonsteer">
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="folder" aria-hidden="true"></span>
+      <span class="title-text">xiaomonsteer</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-win="min" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="6" height="2"/></svg></button>
+        <button type="button" class="tbtn" data-win="max" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h8v8H1z M1 1h8v2H1z" fill-rule="evenodd"/></svg></button>
+        <button type="button" class="tbtn" data-win="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="menubar">
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ile</button>
+        <div class="menu-pop" role="menu" id="menu-file"></div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>V</u>iew</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" data-view="large">Large Icons</button>
+          <button type="button" role="menuitem" data-view="small">Small Icons</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>H</u>elp</button>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" id="menu-about">About</button>
+        </div>
+      </div>
+    </div>
+    <div class="addrbar" aria-hidden="true">
+      <span class="addr-label">Address</span>
+      <span class="addr-box"><span class="addr-ico" data-icon="folder"></span>xiaomonsteer</span>
+    </div>
+    <div class="win-body">
+      <nav class="grid" id="grid" aria-label="Apps"></nav>
+      <noscript>
+        <nav class="grid">
+          <a class="card" href="/xiaobai/"><span class="name">Xiaobai</span></a>
+          <a class="card" href="/countdown/"><span class="name">Countdown</span></a>
+          <a class="card" href="/tetris/"><span class="name">Tetris</span></a>
+        </nav>
+      </noscript>
+    </div>
+    <div class="statusbar" aria-hidden="true">
+      <span class="status-cell" id="status-count">3 object(s)</span>
+      <span class="status-cell grow"></span>
+      <span class="status-cell" id="status-sel">Ready</span>
+    </div>
+  </section>
 
-<footer>
-  <span>xiaomonsteer</span>
-  <a href="https://github.com/xiaomonsteer">GitHub&nbsp;↗</a>
+  <!-- Small window: About / Recycle Bin -->
+  <section class="window window-small" id="win-small" aria-label="About" hidden>
+    <div class="titlebar" data-drag>
+      <span class="title-ico" data-icon="folder" aria-hidden="true"></span>
+      <span class="title-text" id="small-title">About</span>
+      <span class="title-btns">
+        <button type="button" class="tbtn" data-small="close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l2 0 2 2 2-2 2 0-3 3 3 3-2 0-2-2-2 2-2 0 3-3z"/></svg></button>
+      </span>
+    </div>
+    <div class="small-body">
+      <span class="small-ico" id="small-ico" aria-hidden="true"></span>
+      <p id="small-text">xiaomonsteer</p>
+    </div>
+    <div class="small-foot">
+      <a class="btn95" id="small-link" href="https://github.com/xiaomonsteer">GitHub</a>
+      <button type="button" class="btn95" data-small="close">OK</button>
+    </div>
+  </section>
+
+  <!-- Start menu -->
+  <div class="startmenu" id="startmenu" hidden>
+    <div class="start-side" aria-hidden="true"><span>xiaomonsteer</span></div>
+    <nav class="start-items" id="start-items" aria-label="Start"></nav>
+  </div>
+</div>
+
+<footer class="taskbar">
+  <button type="button" class="start-btn" id="start-btn" aria-haspopup="true" aria-expanded="false">
+    <span class="start-flag" data-icon="flag" aria-hidden="true"></span>Start
+  </button>
+  <span class="task-sep" aria-hidden="true"></span>
+  <button type="button" class="task-btn active" id="task-main">
+    <span class="task-ico" data-icon="folder" aria-hidden="true"></span><span>xiaomonsteer</span>
+  </button>
+  <span class="task-spacer"></span>
+  <span class="tray"><span class="tray-ico" data-icon="speaker" aria-hidden="true"></span><time id="clock"></time></span>
 </footer>
 
 <script src="js/apps.js"></script>
